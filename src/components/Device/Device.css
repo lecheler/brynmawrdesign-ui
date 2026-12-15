@@ -1,0 +1,61 @@
+.bmd-device {
+  height: var(--device-md-height);
+  width: var(--device-md-width);
+
+  border-color: #c2c2c1;
+
+  border-style: solid;
+  border-width: 2px;
+  border-radius: 32px;
+  overflow: hidden;
+}
+.bmd-device__frame {
+  height: 100%;
+
+  border-color: #000;
+  border-style: solid;
+  border-width: 4px;
+  border-radius: 30px;
+
+  overflow: auto;
+}
+
+.bmd-device__dynamic-island {
+  position: relative;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--device-dynamic-island-width);
+  height: var(--device-dynamic-island-height);
+  background-color: #000;
+  border-radius: 15px;
+  z-index: 10;
+}
+
+.bmd-device__content {
+  background: linear-gradient(to bottom, #745d3a, #6a404a, #5f3343);
+  transform: translateY(-15px);
+  padding-top: 20px;
+  font-weight: bold;
+  color: #c6b9b3;
+
+  height: 100%;
+  overflow: auto;
+}
+/* Variants */
+
+/* Sizes */
+.bmd-device[data-size="sm"] {
+  width: var(--device-width-sm);
+  height: var(--device-height-sm);
+}
+
+.bmd-device[data-size="md"] {
+  width: var(--device-width-md);
+  height: var(--device-height-md);
+}
+
+.bmd-device[data-size="lg"] {
+  width: var(--device-width-lg);
+  height: var(--device-height-lg);
+}

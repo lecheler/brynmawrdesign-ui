@@ -1,0 +1,6 @@
+:root {
+  --device-md-height: 330px;
+  --device-md-width: calc(var(--device-md-height) * 0.485);
+  --device-dynamic-island-height: calc(var(--device-md-height) * 0.042);
+  --device-dynamic-island-width: calc(var(--device-md-width) * 0.3125);
+}
