@@ -313,7 +313,7 @@ import debounce from "lodash.debounce";
 var Input = ({
   onChange,
   inputSize = "md",
-  placeholder = "",
+  placeholder = "search...",
   debounceDelay = 0,
   // 0 means instant execution by default
   ...props
