@@ -14,7 +14,7 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 export const Input = ({
   onChange,
   inputSize = "md",
-  placeholder = "",
+  placeholder = "search...",
   debounceDelay = 0, // 0 means instant execution by default
   ...props
 }: InputProps) => {

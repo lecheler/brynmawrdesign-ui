@@ -280,19 +280,19 @@
 /* src/styles/3-component/inputs.css */
 :root {
   --input-color-text: var(--color-text-main);
-  --input-height-sm: 2rem;
+  --input-height-sm: 1.5rem;
   --input-height-md: 2.5rem;
   --input-height-lg: 3rem;
   --input-padding-y-sm: var(--space-1);
-  --input-padding-x-sm: var(--space-3);
+  --input-padding-x-sm: var(--space-2);
   --input-padding-y-md: var(--space-2);
-  --input-padding-x-md: var(--space-4);
-  --input-padding-y-lg: var(--space-3);
-  --input-padding-x-lg: var(--space-5);
+  --input-padding-x-md: var(--space-3);
+  --input-padding-y-lg: var(--space-2);
+  --input-padding-x-lg: var(--space-3);
   --input-font-weight: var(--font-weight-regular);
-  --input-font-size: var(--font-size-sm);
-  --input-font-size-sm: var(--font-size-xs);
-  --input-font-size-lg: var(--font-size-md);
+  --input-font-size-sm: var(--font-size-1);
+  --input-font-size-md: var(--font-size-2);
+  --input-font-size-lg: var(--font-size-3);
   --input-border-width: 1px;
   --input-radius: var(--radius-sm);
   --input-tone: var(--tone-primary);
@@ -343,6 +343,38 @@
   --table-row-padding-x: var(--space-4);
   --table-controls-padding-y: var(--space-3);
   --table-controls-padding-x: var(--space-4);
+}
+
+/* src/styles/3-component/devices.css */
+:root {
+  --device-height-sm: 280px;
+  --device-height-md: 330px;
+  --device-height-lg: 680px;
+  --device-width-scale: 0.485;
+  --device-border-radius-scale: 0.05;
+  --device-content-y-offset-scale: 0.042;
+  --device-dynamic-island-height-scale: 0.042;
+  --device-dynamic-island-width-scale: 0.3125;
+  --device-dynamic-island-top-scale: 0.015;
+  --device-dynamic-island-border-radius-scale: 0.5;
+  --device-width-sm: calc(var(--device-height-sm) * var(--device-width-scale));
+  --device-border-radius-sm: calc( var(--device-height-sm) * var(--device-border-radius-scale) );
+  --device-content-y-offset-sm: calc( var(--device-height-sm) * var(--device-content-y-offset-scale) );
+  --device-width-md: calc(var(--device-height-md) * var(--device-width-scale));
+  --device-border-radius-md: calc( var(--device-height-md) * var(--device-border-radius-scale) );
+  --device-content-y-offset-md: calc( var(--device-height-md) * var(--device-content-y-offset-scale) );
+  --device-width-lg: calc(var(--device-height-lg) * var(--device-width-scale));
+  --device-border-radius-lg: calc( var(--device-height-lg) * var(--device-border-radius-scale) );
+  --device-content-y-offset-lg: calc( var(--device-height-lg) * var(--device-content-y-offset-scale) );
+  --device-dynamic-island-height-sm: calc( var(--device-height-sm) * var(--device-dynamic-island-height-scale) );
+  --device-dynamic-island-width-sm: calc( var(--device-width-sm) * var(--device-dynamic-island-width-scale) );
+  --device-dynamic-island-top-sm: calc( var(--device-height-sm) * var(--device-dynamic-island-top-scale) );
+  --device-dynamic-island-height-md: calc( var(--device-height-md) * var(--device-dynamic-island-height-scale) );
+  --device-dynamic-island-width-md: calc( var(--device-width-md) * var(--device-dynamic-island-width-scale) );
+  --device-dynamic-island-top-md: calc( var(--device-height-md) * var(--device-dynamic-island-top-scale) );
+  --device-dynamic-island-height-lg: calc( var(--device-height-lg) * var(--device-dynamic-island-height-scale) );
+  --device-dynamic-island-width-lg: calc( var(--device-width-lg) * var(--device-dynamic-island-width-scale) );
+  --device-dynamic-island-top-lg: calc( var(--device-height-lg) * var(--device-dynamic-island-top-scale) );
 }
 
 /* src/styles/globals.css */
@@ -1057,12 +1089,12 @@ input[type=range]::-moz-range-thumb {
   align-items: center;
   justify-content: center;
   gap: var(--space-1, 0.25rem);
-  padding: var(--space-2, 0.25rem) var(--space-4, 0.75rem);
+  padding: var(--space-1, 0.25rem) var(--space-2, 0.75rem);
   border: 1px solid var(--color-border, #d1d5db);
   border-radius: var(--radius-full, 9999px);
   background-color: var(--color-bg-surface, #ffffff);
   color: var(--color-text-main, #374151);
-  font: var(--type-ui-label);
+  font: var(--type-ui-sublabel);
   font-weight: var(--font-weight-medium, 500);
   cursor: pointer;
   transition: all 0.2s ease-in-out;

@@ -1,0 +1,68 @@
+:root {
+  --device-height-sm: 280px;
+  --device-height-md: 330px;
+  --device-height-lg: 680px;
+
+  --device-width-scale: 0.485;
+  --device-border-radius-scale: 0.05;
+  --device-content-y-offset-scale: 0.042;
+
+  --device-dynamic-island-height-scale: 0.042;
+  --device-dynamic-island-width-scale: 0.3125;
+  --device-dynamic-island-top-scale: 0.015;
+  --device-dynamic-island-border-radius-scale: 0.5;
+
+  --device-width-sm: calc(var(--device-height-sm) * var(--device-width-scale));
+  --device-border-radius-sm: calc(
+    var(--device-height-sm) * var(--device-border-radius-scale)
+  );
+  --device-content-y-offset-sm: calc(
+    var(--device-height-sm) * var(--device-content-y-offset-scale)
+  );
+
+  --device-width-md: calc(var(--device-height-md) * var(--device-width-scale));
+  --device-border-radius-md: calc(
+    var(--device-height-md) * var(--device-border-radius-scale)
+  );
+  --device-content-y-offset-md: calc(
+    var(--device-height-md) * var(--device-content-y-offset-scale)
+  );
+
+  --device-width-lg: calc(var(--device-height-lg) * var(--device-width-scale));
+  --device-border-radius-lg: calc(
+    var(--device-height-lg) * var(--device-border-radius-scale)
+  );
+  --device-content-y-offset-lg: calc(
+    var(--device-height-lg) * var(--device-content-y-offset-scale)
+  );
+
+  --device-dynamic-island-height-sm: calc(
+    var(--device-height-sm) * var(--device-dynamic-island-height-scale)
+  );
+  --device-dynamic-island-width-sm: calc(
+    var(--device-width-sm) * var(--device-dynamic-island-width-scale)
+  );
+  --device-dynamic-island-top-sm: calc(
+    var(--device-height-sm) * var(--device-dynamic-island-top-scale)
+  );
+
+  --device-dynamic-island-height-md: calc(
+    var(--device-height-md) * var(--device-dynamic-island-height-scale)
+  );
+  --device-dynamic-island-width-md: calc(
+    var(--device-width-md) * var(--device-dynamic-island-width-scale)
+  );
+  --device-dynamic-island-top-md: calc(
+    var(--device-height-md) * var(--device-dynamic-island-top-scale)
+  );
+
+  --device-dynamic-island-height-lg: calc(
+    var(--device-height-lg) * var(--device-dynamic-island-height-scale)
+  );
+  --device-dynamic-island-width-lg: calc(
+    var(--device-width-lg) * var(--device-dynamic-island-width-scale)
+  );
+  --device-dynamic-island-top-lg: calc(
+    var(--device-height-lg) * var(--device-dynamic-island-top-scale)
+  );
+}

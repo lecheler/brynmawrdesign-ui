@@ -21,6 +21,7 @@
 @import "./3-component/inputs.css";
 @import "./3-component/modals.css";
 @import "./3-component/tables.css";
+@import "./3-component/devices.css";
 
 /* 👥 Document Resets */
 @import "./globals.css";
