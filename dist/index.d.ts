@@ -209,8 +209,9 @@ interface MultiFilterProps {
     value?: string[];
     onChange: (nextValues: string[]) => void;
     name: string;
+    size?: InputSize;
 }
-declare const MultiFilter: ({ label, placeholder, options, value, onChange, name, }: MultiFilterProps) => React__default.JSX.Element;
+declare const MultiFilter: ({ label, placeholder, options, value, onChange, name, size, }: MultiFilterProps) => React__default.JSX.Element;
 
 interface PlaceSelection {
     name: string;
@@ -250,8 +251,9 @@ interface CheckboxGroupProps {
     onChange: (nextValues: string[]) => void;
     name: string;
     dismissible?: boolean;
+    size?: InputSize;
 }
-declare const CheckboxGroup: ({ options, value, onChange, name, dismissible, ...props }: CheckboxGroupProps) => React__default.JSX.Element;
+declare const CheckboxGroup: ({ options, value, onChange, name, size, dismissible, ...props }: CheckboxGroupProps) => React__default.JSX.Element;
 
 interface NavBarProps extends React.HTMLAttributes<HTMLElement> {
     containerSize?: ContainerSize;

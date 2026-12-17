@@ -9922,6 +9922,7 @@ var CheckboxGroup = ({
   value = [],
   onChange,
   name,
+  size = "md",
   dismissible = false,
   ...props
 }) => {
@@ -9992,7 +9993,8 @@ var MultiFilter = ({
   options = [],
   value = [],
   onChange,
-  name
+  name,
+  size = "md"
 }) => {
   const [searchValue, setSearchValue] = (0, import_react34.useState)("");
   const datalistId = `bmd-multifilter-list-${name}`;
@@ -10026,7 +10028,7 @@ var MultiFilter = ({
       }
     }
   };
-  return /* @__PURE__ */ import_react34.default.createElement(Stack, { gap: 2 }, /* @__PURE__ */ import_react34.default.createElement(Stack, { gap: 1 }, label && /* @__PURE__ */ import_react34.default.createElement("label", { htmlFor: inputId, style: { font: "var(--type-ui-sublabel)" } }, label), /* @__PURE__ */ import_react34.default.createElement("datalist", { id: datalistId }, options.map((opt) => /* @__PURE__ */ import_react34.default.createElement("option", { key: opt.value, value: opt.searchString }))), /* @__PURE__ */ import_react34.default.createElement(
+  return /* @__PURE__ */ import_react34.default.createElement(Stack, { gap: 3 }, /* @__PURE__ */ import_react34.default.createElement(Stack, { gap: 1 }, label && /* @__PURE__ */ import_react34.default.createElement("label", { htmlFor: inputId, style: { font: "var(--type-ui-label)" } }, label), /* @__PURE__ */ import_react34.default.createElement("datalist", { id: datalistId }, options.map((opt) => /* @__PURE__ */ import_react34.default.createElement("option", { key: opt.value, value: opt.searchString }))), /* @__PURE__ */ import_react34.default.createElement(
     Input,
     {
       id: inputId,
@@ -10035,27 +10037,38 @@ var MultiFilter = ({
       list: datalistId,
       debounceDelay: 150,
       onChange: (val) => handleSearchInput(val.toString()),
-      value: searchValue
+      value: searchValue,
+      inputSize: size
     }
-  )), activeCheckboxOptions.length > 0 && /* @__PURE__ */ import_react34.default.createElement(Stack, { gap: 2, align: "start" }, /* @__PURE__ */ import_react34.default.createElement(
-    "span",
+  )), /* @__PURE__ */ import_react34.default.createElement(Inline, { gap: 4, align: "center" }, /* @__PURE__ */ import_react34.default.createElement(
+    "div",
     {
       style: {
-        font: "var(--type-caption)",
-        color: "var(--color-text-muted)"
+        flex: 1,
+        height: "1px",
+        backgroundColor: "var(--color-border)"
       }
-    },
-    "Active Selections:"
-  ), /* @__PURE__ */ import_react34.default.createElement(
+    }
+  ), /* @__PURE__ */ import_react34.default.createElement("div", { style: { font: "var(--type-ui-sublabel)" } }, "selected"), /* @__PURE__ */ import_react34.default.createElement(
+    "div",
+    {
+      style: {
+        flex: 1,
+        height: "1px",
+        backgroundColor: "var(--color-border)"
+      }
+    }
+  )), activeCheckboxOptions.length > 0 && /* @__PURE__ */ import_react34.default.createElement(
     CheckboxGroup,
     {
       name,
       options: activeCheckboxOptions,
       value,
       onChange,
+      size,
       dismissible: true
     }
-  )));
+  ));
 };
 
 // src/components/PlaceAutocomplete/PlaceAutocomplete.tsx

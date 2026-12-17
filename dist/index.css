@@ -156,8 +156,8 @@
   --color-positive-hover: var(--color-green-600);
   --color-caution: var(--color-yellow-500);
   --color-caution-hover: var(--color-yellow-600);
-  --color-neutral: var(--color-gray-600);
-  --color-neutral-hover: var(--color-gray-700);
+  --color-neutral: var(--color-gray-50);
+  --color-neutral-hover: var(--color-gray-200);
 }
 
 /* src/styles/2-semantic/icons.css */
@@ -1089,10 +1089,9 @@ input[type=range]::-moz-range-thumb {
   align-items: center;
   justify-content: center;
   gap: var(--space-1, 0.25rem);
-  padding: var(--space-1, 0.25rem) var(--space-2, 0.75rem);
+  padding: var(--space-1, 0.25rem) var(--space-3, 0.75rem) var(--space-1, 0.25rem) var(--space-3, 0.25rem);
   border: 1px solid var(--color-border, #d1d5db);
   border-radius: var(--radius-full, 9999px);
-  background-color: var(--color-bg-surface, #ffffff);
   color: var(--color-text-main, #374151);
   font: var(--type-ui-sublabel);
   font-weight: var(--font-weight-medium, 500);
@@ -1101,16 +1100,15 @@ input[type=range]::-moz-range-thumb {
   user-select: none;
 }
 .bmd-checkbox-item:hover {
-  background-color: var(--color-bg-surface-dim, #f3f4f6);
+  background-color: var(--color-bg-surface-dim);
   border-color: var(--color-border-bright, #9ca3af);
 }
 .bmd-checkbox-item:focus-within {
   box-shadow: 0 0 0 2px var(--color-focus-ring, rgba(59, 130, 246, 0.5));
 }
 .bmd-checkbox-item[data-state=checked] {
-  background-color: var(--bmd-pill-bg, var(--tone-primary, #2563eb));
-  border-color: var(--bmd-pill-bg, var(--tone-primary, #2563eb));
-  color: #ffffff;
+  background-color: var(--bmd-pill-bg, var(--tone-neutral));
+  border-color: var(--bmd-pill-bg, var(--tone-neutral));
 }
 .bmd-checkbox-item[data-state=checked]:hover {
   filter: brightness(0.92);
@@ -1119,18 +1117,17 @@ input[type=range]::-moz-range-thumb {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-left: var(--space-1, 4px);
   padding: 2px;
-  font-size: 10px;
+  font-size: var(--font-size-2, 0.75rem);
   line-height: 1;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.2);
-  color: rgba(255, 255, 255, 0.85);
+  background-color: var(--tone-neutral);
+  color: var(--color-text-main);
   transition: all 0.15s ease-in-out;
 }
 .bmd-checkbox-dismiss:hover {
-  background-color: rgba(255, 255, 255, 0.35);
-  color: #ffffff;
+  background-color: var(--tone-neutral-hover);
+  color: var(--color-text-inverse);
   transform: scale(1.1);
 }
 
@@ -1179,9 +1176,8 @@ input[type=range]::-moz-range-thumb {
   display: flex;
   align-items: center;
   width: 100%;
-  min-height: var(--space-8, 3rem);
-  padding-top: var(--space-2);
-  padding-bottom: var(--space-2);
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-4);
 }
 
 /* src/components/Pie/Pie.css */
