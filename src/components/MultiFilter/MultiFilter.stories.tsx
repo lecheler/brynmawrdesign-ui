@@ -64,6 +64,7 @@ export const VenueFilterExample = meta.story({
     name: "venues",
     label: "Filter Performance Venues",
     placeholder: "Type a venue name...",
+
     options: [...mockVenuesData]
       .sort((a, b) => a.name.localeCompare(b.name))
       .map((venue) => {
@@ -73,5 +74,7 @@ export const VenueFilterExample = meta.story({
           searchString: `${venue.name} (${venue.locality} ${venue.administrative_area}, ${venue.country_code})`,
         };
       }),
+
+    size: "md"
   },
 });

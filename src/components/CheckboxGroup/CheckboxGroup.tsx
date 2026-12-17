@@ -2,6 +2,7 @@
 import React from "react";
 import "./CheckboxGroup.css";
 import { Icon } from "../Icon/Icon";
+import { InputSize } from "../..";
 
 export interface CheckboxOption {
   label: string;
@@ -15,6 +16,7 @@ interface CheckboxGroupProps {
   onChange: (nextValues: string[]) => void;
   name: string;
   dismissible?: boolean;
+  size?: InputSize; // Optional size override for the pill
 }
 
 export const CheckboxGroup = ({
@@ -22,6 +24,7 @@ export const CheckboxGroup = ({
   value = [],
   onChange,
   name,
+  size = "md",
   dismissible = false,
   ...props
 }: CheckboxGroupProps) => {
