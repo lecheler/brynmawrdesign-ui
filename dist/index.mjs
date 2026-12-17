@@ -9884,6 +9884,7 @@ var CheckboxGroup = ({
   value = [],
   onChange,
   name,
+  size = "md",
   dismissible = false,
   ...props
 }) => {
@@ -9954,7 +9955,8 @@ var MultiFilter = ({
   options = [],
   value = [],
   onChange,
-  name
+  name,
+  size = "md"
 }) => {
   const [searchValue, setSearchValue] = useState4("");
   const datalistId = `bmd-multifilter-list-${name}`;
@@ -9988,7 +9990,7 @@ var MultiFilter = ({
       }
     }
   };
-  return /* @__PURE__ */ React19.createElement(Stack, { gap: 2 }, /* @__PURE__ */ React19.createElement(Stack, { gap: 1 }, label && /* @__PURE__ */ React19.createElement("label", { htmlFor: inputId, style: { font: "var(--type-ui-sublabel)" } }, label), /* @__PURE__ */ React19.createElement("datalist", { id: datalistId }, options.map((opt) => /* @__PURE__ */ React19.createElement("option", { key: opt.value, value: opt.searchString }))), /* @__PURE__ */ React19.createElement(
+  return /* @__PURE__ */ React19.createElement(Stack, { gap: 3 }, /* @__PURE__ */ React19.createElement(Stack, { gap: 1 }, label && /* @__PURE__ */ React19.createElement("label", { htmlFor: inputId, style: { font: "var(--type-ui-label)" } }, label), /* @__PURE__ */ React19.createElement("datalist", { id: datalistId }, options.map((opt) => /* @__PURE__ */ React19.createElement("option", { key: opt.value, value: opt.searchString }))), /* @__PURE__ */ React19.createElement(
     Input,
     {
       id: inputId,
@@ -9997,27 +9999,38 @@ var MultiFilter = ({
       list: datalistId,
       debounceDelay: 150,
       onChange: (val) => handleSearchInput(val.toString()),
-      value: searchValue
+      value: searchValue,
+      inputSize: size
     }
-  )), activeCheckboxOptions.length > 0 && /* @__PURE__ */ React19.createElement(Stack, { gap: 2, align: "start" }, /* @__PURE__ */ React19.createElement(
-    "span",
+  )), /* @__PURE__ */ React19.createElement(Inline, { gap: 4, align: "center" }, /* @__PURE__ */ React19.createElement(
+    "div",
     {
       style: {
-        font: "var(--type-caption)",
-        color: "var(--color-text-muted)"
+        flex: 1,
+        height: "1px",
+        backgroundColor: "var(--color-border)"
       }
-    },
-    "Active Selections:"
-  ), /* @__PURE__ */ React19.createElement(
+    }
+  ), /* @__PURE__ */ React19.createElement("div", { style: { font: "var(--type-ui-sublabel)" } }, "selected"), /* @__PURE__ */ React19.createElement(
+    "div",
+    {
+      style: {
+        flex: 1,
+        height: "1px",
+        backgroundColor: "var(--color-border)"
+      }
+    }
+  )), activeCheckboxOptions.length > 0 && /* @__PURE__ */ React19.createElement(
     CheckboxGroup,
     {
       name,
       options: activeCheckboxOptions,
       value,
       onChange,
+      size,
       dismissible: true
     }
-  )));
+  ));
 };
 
 // src/components/PlaceAutocomplete/PlaceAutocomplete.tsx
