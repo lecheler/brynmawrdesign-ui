@@ -1,61 +1,99 @@
 .bmd-device {
-  height: var(--device-md-height);
-  width: var(--device-md-width);
-
+  height: var(--device-height-md);
+  width: var(--device-width-md);
+  border-radius: var(--device-border-radius-md);
   border-color: #c2c2c1;
-
   border-style: solid;
   border-width: 2px;
-  border-radius: 32px;
+
   overflow: hidden;
 }
 .bmd-device__frame {
   height: 100%;
-
   border-color: #000;
   border-style: solid;
-  border-width: 4px;
-  border-radius: 30px;
-
+  border-radius: calc(var(--device-border-radius-sm) - 2px);
   overflow: auto;
+
+  border-width: 4px;
 }
 
 .bmd-device__dynamic-island {
   position: relative;
-  top: 5px;
   left: 50%;
   transform: translateX(-50%);
-  width: var(--device-dynamic-island-width);
-  height: var(--device-dynamic-island-height);
   background-color: #000;
-  border-radius: 15px;
   z-index: 10;
 }
 
-.bmd-device__content {
+.bmd-device__content-bg {
   background: linear-gradient(to bottom, #745d3a, #6a404a, #5f3343);
-  transform: translateY(-15px);
-  padding-top: 20px;
-  font-weight: bold;
-  color: #c6b9b3;
+
+  font-family: var(--font-family-sans);
+  font-size: var(--font-size-1);
+  color: #fff;
 
   height: 100%;
   overflow: auto;
 }
+.bmd-device__content {
+  padding-top: calc(2 * var(--device-content-y-offset-md));
+  overflow: auto;
+}
+
 /* Variants */
 
 /* Sizes */
 .bmd-device[data-size="sm"] {
   width: var(--device-width-sm);
   height: var(--device-height-sm);
+  border-radius: var(--device-border-radius-sm);
+  .bmd-device__dynamic-island {
+    top: var(--device-dynamic-island-top-sm);
+    width: var(--device-dynamic-island-width-sm);
+    height: var(--device-dynamic-island-height-sm);
+    border-radius: var(--device-dynamic-island-height-sm);
+  }
+  .bmd-device__content-bg {
+    transform: translateY(calc(-1 * var(--device-content-y-offset-sm)));
+  }
+  .bmd-device__content {
+    padding-top: calc(2 * var(--device-content-y-offset-sm));
+  }
 }
 
 .bmd-device[data-size="md"] {
   width: var(--device-width-md);
   height: var(--device-height-md);
+  border-radius: var(--device-border-radius-md);
+  .bmd-device__dynamic-island {
+    top: var(--device-dynamic-island-top-md);
+    width: var(--device-dynamic-island-width-md);
+    height: var(--device-dynamic-island-height-md);
+    border-radius: var(--device-dynamic-island-height-md);
+  }
+  .bmd-device__content-bg {
+    transform: translateY(calc(-1 * var(--device-content-y-offset-md)));
+  }
+  .bmd-device__content {
+    padding-top: calc(2 * var(--device-content-y-offset-md));
+  }
 }
 
 .bmd-device[data-size="lg"] {
   width: var(--device-width-lg);
   height: var(--device-height-lg);
+  border-radius: var(--device-border-radius-lg);
+  .bmd-device__dynamic-island {
+    top: var(--device-dynamic-island-top-lg);
+    width: var(--device-dynamic-island-width-lg);
+    height: var(--device-dynamic-island-height-lg);
+    border-radius: var(--device-dynamic-island-height-lg);
+  }
+  .bmd-device__content-bg {
+    transform: translateY(calc(-1 * var(--device-content-y-offset-lg)));
+  }
+  .bmd-device__content {
+    padding-top: calc(2 * var(--device-content-y-offset-lg));
+  }
 }

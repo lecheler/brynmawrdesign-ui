@@ -1,25 +1,26 @@
 :root {
   --input-color-text: var(--color-text-main);
   /* Sizing */
-  --input-height-sm: 2rem;
+  --input-height-sm: 1.5rem;
   --input-height-md: 2.5rem;
   --input-height-lg: 3rem;
 
   /* Padding */
   --input-padding-y-sm: var(--space-1); /* 4px */
-  --input-padding-x-sm: var(--space-3); /* 12px */
+  --input-padding-x-sm: var(--space-2); /* 12px */
 
   --input-padding-y-md: var(--space-2); /* 8px */
-  --input-padding-x-md: var(--space-4); /* 16px */
+  --input-padding-x-md: var(--space-3); /* 16px */
 
-  --input-padding-y-lg: var(--space-3); /* 12px */
-  --input-padding-x-lg: var(--space-5); /* 24px */
+  --input-padding-y-lg: var(--space-2); /* 12px */
+  --input-padding-x-lg: var(--space-3); /* 24px */
 
   /* Typography */
   --input-font-weight: var(--font-weight-regular);
-  --input-font-size: var(--font-size-sm);
-  --input-font-size-sm: var(--font-size-xs);
-  --input-font-size-lg: var(--font-size-md);
+
+  --input-font-size-sm: var(--font-size-1);
+  --input-font-size-md: var(--font-size-2);
+  --input-font-size-lg: var(--font-size-3);
 
   /* Borders */
   --input-border-width: 1px;

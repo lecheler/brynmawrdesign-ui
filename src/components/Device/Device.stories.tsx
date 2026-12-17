@@ -2,6 +2,8 @@ import React from "react";
 import preview from "../../../.storybook/preview";
 
 import { Device, type DeviceVariant, type DeviceSize } from "./Device";
+import { Stack } from "../Stack/Stack";
+import { Grid } from "../..";
 
 const SIZES = ["sm", "md", "lg"];
 const VARIANTS = ["phone", "tablet", "monitor"];
@@ -28,44 +30,29 @@ export const Default = meta.story({
     variant: "phone",
     size: "md",
     children: (
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <div>Device Content</div>
-        <div
-          style={{
-            height: "1200px",
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "8px",
-            justifyContent: "center",
-          }}
-        >
-          {Array(100)
-            .fill(null)
-            .map((_, index) => (
-              <div
-                key={index}
-                style={{
-                  backgroundColor: "#fff",
-                  borderRadius: "4px",
-                  width: 40,
-                  height: 40,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                {index + 1}
-              </div>
-            ))}
-        </div>
-      </div>
+      <>
+        <Stack>
+          <Grid gap={1}>
+            {Array(99)
+              .fill(null)
+              .map((_, index) => (
+                <div
+                  key={index}
+                  style={{
+                    backgroundColor: "rgba(255, 255, 255, 0.2)",
+                    borderRadius: "4px",
+                    padding: "8px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  {index + 1}
+                </div>
+              ))}
+          </Grid>
+        </Stack>
+      </>
     ),
   },
 });

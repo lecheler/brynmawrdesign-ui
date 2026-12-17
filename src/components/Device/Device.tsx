@@ -14,13 +14,25 @@ interface DeviceProps {
 }
 
 /** Primary UI component for user interaction */
-export const Device = ({ children, className = "", ...props }: DeviceProps) => {
-  console.log("Device props:", { children, className, ...props }); // Debugging line to check props
+export const Device = ({
+  children,
+  className = "",
+  variant,
+  size,
+  ...props
+}: DeviceProps) => {
   return (
-    <div className={cx("bmd-device", className)} {...props}>
+    <div
+      className={cx("bmd-device", className)}
+      data-variant={variant}
+      data-size={size}
+      {...props}
+    >
       <div className="bmd-device__frame">
         <div className="bmd-device__dynamic-island" />
-        <div className="bmd-device__content">{children}</div>
+        <div className="bmd-device__content-bg">
+          <div className="bmd-device__content">{children}</div>
+        </div>
       </div>
     </div>
   );
