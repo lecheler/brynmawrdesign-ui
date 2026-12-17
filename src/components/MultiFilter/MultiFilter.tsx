@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from "react";
 import { Stack } from "../Stack/Stack";
-import { Input } from "../Input/Input";
+import { Input, InputSize } from "../Input/Input";
 import { CheckboxGroup } from "../CheckboxGroup/CheckboxGroup";
+import { Inline } from "../Inline/Inline";
 
 export interface MultiFilterOption {
   label: string; // The display name inside the checkboxes/chips (e.g., "The Fillmore")
@@ -17,6 +18,7 @@ interface MultiFilterProps {
   value?: string[]; // Array of currently active selected option values
   onChange: (nextValues: string[]) => void;
   name: string; // Crucial for unique datalist ID mappings on the DOM
+  size?: InputSize;
 }
 
 export const MultiFilter = ({
@@ -26,6 +28,7 @@ export const MultiFilter = ({
   value = [],
   onChange,
   name,
+  size = "md",
 }: MultiFilterProps) => {
   const [searchValue, setSearchValue] = useState("");
   // Generate a totally unique HTML datalist ID attribute to support having multiple filters on a single page
@@ -79,10 +82,10 @@ export const MultiFilter = ({
   };
 
   return (
-    <Stack gap={2}>
+    <Stack gap={3}>
       <Stack gap={1}>
         {label && (
-          <label htmlFor={inputId} style={{ font: "var(--type-ui-sublabel)" }}>
+          <label htmlFor={inputId} style={{ font: "var(--type-ui-label)" }}>
             {label}
           </label>
         )}
@@ -102,28 +105,37 @@ export const MultiFilter = ({
           debounceDelay={150}
           onChange={(val) => handleSearchInput(val.toString())}
           value={searchValue}
+          inputSize={size}
         />
       </Stack>
+      <Inline gap={4} align="center">
+        <div
+          style={{
+            flex: 1,
+            height: "1px",
+            backgroundColor: "var(--color-border)",
+          }}
+        />
+        <div style={{ font: "var(--type-ui-sublabel)" }}>selected</div>
+        <div
+          style={{
+            flex: 1,
+            height: "1px",
+            backgroundColor: "var(--color-border)",
+          }}
+        />
+      </Inline>
 
       {/* The Selected Tray: Only mounts if at least one checkbox filter is engaged */}
       {activeCheckboxOptions.length > 0 && (
-        <Stack gap={2} align="start">
-          <span
-            style={{
-              font: "var(--type-caption)",
-              color: "var(--color-text-muted)",
-            }}
-          >
-            Active Selections:
-          </span>
-          <CheckboxGroup
-            name={name}
-            options={activeCheckboxOptions}
-            value={value}
-            onChange={onChange}
-            dismissible={true}
-          />
-        </Stack>
+        <CheckboxGroup
+          name={name}
+          options={activeCheckboxOptions}
+          value={value}
+          onChange={onChange}
+          size={size}
+          dismissible={true}
+        />
       )}
     </Stack>
   );

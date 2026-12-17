@@ -21,7 +21,7 @@ export const Default = meta.story({
       return {
         label: band.name,
         value: band.slug,
-        colorToken: getBandTheme(band.slug).colorVar,
+        // colorToken: getBandTheme(band.slug).colorVar,
       };
     }),
     value: ["right-here"],
