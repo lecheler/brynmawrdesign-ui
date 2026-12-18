@@ -25,6 +25,7 @@ const meta = preview.meta({
   },
 });
 
+/* See Link.tree example of mock device */
 export const Default = meta.story({
   args: {
     variant: "phone",
