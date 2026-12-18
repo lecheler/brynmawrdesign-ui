@@ -10160,22 +10160,36 @@ var PlaceAutocomplete = ({
 // src/components/NavBar/NavBar.tsx
 var React21 = __toESM(require("react"));
 function NavBar({
-  containerSize = "xl",
-  // Dashboard layouts generally thrive on wider constraints
-  sticky = true,
-  // Contemporary apps default to sticky navigation bars
-  children,
-  className = "",
-  ...props
+  brand,
+  items = [],
+  actions,
+  variant = "surface",
+  morphDistance,
+  className,
+  style,
+  "aria-label": ariaLabel = "Primary"
 }) {
+  const mergedStyle = {
+    ...style,
+    ...morphDistance !== void 0 ? { "--morph-distance": `${morphDistance}px` } : {}
+  };
   return /* @__PURE__ */ React21.createElement(
     "nav",
     {
-      className: `bmd-navbar ${className}`,
-      "data-sticky": sticky || void 0,
-      ...props
+      "aria-label": ariaLabel,
+      "data-variant": variant,
+      className: ["bmd-navbar", className].filter(Boolean).join(" "),
+      style: mergedStyle
     },
-    /* @__PURE__ */ React21.createElement(LayoutContainer, { size: containerSize }, /* @__PURE__ */ React21.createElement("div", { className: "bmd-navbar-inner" }, children))
+    /* @__PURE__ */ React21.createElement("div", { className: "bmd-navbar__inner" }, brand && /* @__PURE__ */ React21.createElement("div", { className: "bmd-navbar__brand" }, brand), items.length > 0 && /* @__PURE__ */ React21.createElement("ul", { className: "bmd-navbar__links" }, items.map((item) => /* @__PURE__ */ React21.createElement("li", { key: item.href }, /* @__PURE__ */ React21.createElement(
+      "a",
+      {
+        href: item.href,
+        className: "bmd-navbar__link",
+        "aria-current": item.active ? "page" : void 0
+      },
+      item.label
+    )))), actions && /* @__PURE__ */ React21.createElement("div", { className: "bmd-navbar__actions" }, actions))
   );
 }
 

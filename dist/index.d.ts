@@ -1,5 +1,5 @@
 import * as React from 'react';
-import React__default, { JSX } from 'react';
+import React__default, { JSX, ReactNode, CSSProperties } from 'react';
 import * as _tanstack_react_table from '@tanstack/react-table';
 import { ColumnDef } from '@tanstack/react-table';
 
@@ -254,14 +254,28 @@ interface CheckboxGroupProps {
 }
 declare const CheckboxGroup: ({ options, value, onChange, name, size, dismissible, ...props }: CheckboxGroupProps) => React__default.JSX.Element;
 
-interface NavBarProps extends React.HTMLAttributes<HTMLElement> {
-    containerSize?: ContainerSize;
-    sticky?: boolean;
-    children: React.ReactNode;
+type NavBarVariant = "surface" | "hero" | "scroll-morph";
+interface NavBarItem {
+    label: string;
+    href: string;
+    active?: boolean;
 }
-declare function NavBar({ containerSize, // Dashboard layouts generally thrive on wider constraints
-sticky, // Contemporary apps default to sticky navigation bars
-children, className, ...props }: NavBarProps): React.JSX.Element;
+interface NavBarProps {
+    /** Brand element or site title rendered on the left */
+    brand?: ReactNode;
+    /** Navigation links */
+    items?: NavBarItem[];
+    /** Right-side slot for buttons, theme toggles, or profile menus */
+    actions?: ReactNode;
+    /** Visual mode: static surface, static dark hero, or continuous scroll transition */
+    variant?: NavBarVariant;
+    /** Scroll distance in px over which `scroll-morph` completes */
+    morphDistance?: number;
+    className?: string;
+    style?: CSSProperties;
+    "aria-label"?: string;
+}
+declare function NavBar({ brand, items, actions, variant, morphDistance, className, style, "aria-label": ariaLabel, }: NavBarProps): React.JSX.Element;
 
 interface PieData {
     id: number;
@@ -294,4 +308,4 @@ interface BarChartProps {
 /** Primary UI component for user interaction */
 declare const BarChart: ({ height, ...props }: BarChartProps) => React__default.JSX.Element;
 
-export { BarChart, type BarChartItem, type BarChartProps, Button, type ButtonShape, type ButtonSize, type ButtonTone, type ButtonVariant, Card, CardBody, CardFooter, CardHeader, type CardProps, CardRoot, type CardSectionProps, CheckboxGroup, type CheckboxOption, type ContainerSize, Grid, type GridColumns, type GridGap, type GridProps, Heading, type HeadingLevel, type HeadingProps, type HeadingTag, Icon, type IconName, type IconProps, Inline, type InlineAlign, type InlineGap, type InlineJustify, type InlineProps, Input, type InputSize, LayoutContainer, type LayoutContainerProps, Map$1 as Map, type MapMarkerData, Modal, type ModalProps, MultiFilter, type MultiFilterOption, NavBar, type NavBarProps, Pie, type PieData, PlaceAutocomplete, type PlaceAutocompleteProps, type PlaceSelection, Select, type SelectSize, Stack, type StackAlign, type StackGap, type StackProps, Table, type TableColumn, type TableColumnMeta, Text, type TextProps, type TextTag, type TextVariant };
+export { BarChart, type BarChartItem, type BarChartProps, Button, type ButtonShape, type ButtonSize, type ButtonTone, type ButtonVariant, Card, CardBody, CardFooter, CardHeader, type CardProps, CardRoot, type CardSectionProps, CheckboxGroup, type CheckboxOption, type ContainerSize, Grid, type GridColumns, type GridGap, type GridProps, Heading, type HeadingLevel, type HeadingProps, type HeadingTag, Icon, type IconName, type IconProps, Inline, type InlineAlign, type InlineGap, type InlineJustify, type InlineProps, Input, type InputSize, LayoutContainer, type LayoutContainerProps, Map$1 as Map, type MapMarkerData, Modal, type ModalProps, MultiFilter, type MultiFilterOption, NavBar, type NavBarItem, type NavBarProps, type NavBarVariant, Pie, type PieData, PlaceAutocomplete, type PlaceAutocompleteProps, type PlaceSelection, Select, type SelectSize, Stack, type StackAlign, type StackGap, type StackProps, Table, type TableColumn, type TableColumnMeta, Text, type TextProps, type TextTag, type TextVariant };
