@@ -1,107 +1,179 @@
 // src/components/Layout/NavBar/NavBar.stories.tsx
 import React from "react";
+import type { CSSProperties } from "react";
 import preview from "../../../.storybook/preview";
-import { NavBar } from "./NavBar";
-import { Inline } from "../Inline/Inline";
-import { Heading } from "../Heading/Heading";
-import { Button } from "../Button/Button";
+import { NavBar, type NavBarProps } from "./NavBar";
+
+interface NavBarPlaygroundArgs extends NavBarProps {
+  heroBlurPx: number;
+  heroTopOpacity: number;
+  heroMaskStopPct: number;
+}
+
+const sampleItems = [
+  { label: "Overview", href: "#overview", active: true },
+  { label: "Shows", href: "#shows" },
+  { label: "Analytics", href: "#analytics" },
+  { label: "Music", href: "#music" },
+];
 
 const meta = preview.meta({
-  title: "Layout/NavBar", // Registers it inside your clean structural category block
+  title: "Navigation/NavBar",
   component: NavBar,
-  tags: ["autodocs"],
-});
-
-// A standard text navigation link blueprint token
-const NavLink = ({ text, active }: { text: string; active?: boolean }) => (
-  <a
-    href="#"
-    style={{
-      fontFamily: "sans-serif",
-      fontSize: "14px",
-      fontWeight: active ? 700 : 500,
-      color: active ? "var(--color-text-main)" : "var(--color-text-muted)",
-      textDecoration: "none",
-      transition: "color 0.2s",
-    }}
-  >
-    {text}
-  </a>
-);
-
-export const Default = meta.story({
-  args: {
-    sticky: true,
-    containerSize: "xl",
-    children: (
-      // We compose content using an Inline block to layout elements on a single horizontal row
-      <Inline justify="space-between" align="center" style={{ width: "100%" }}>
-        {/* Left Slot: Branding Signature Logo */}
-        <Inline gap={2}>
-          <div
-            style={{
-              background: "#000",
-              color: "#fff",
-              width: "32px",
-              height: "32px",
-              borderRadius: "6px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontWeight: "bold",
-            }}
-          >
-            BMD
-          </div>
-          <Heading level={3} style={{ margin: 0 }}>
-            Portfolio Analytics
-          </Heading>
-        </Inline>
-
-        {/* Center/Right Slot: Component Links and System Action Triggers */}
-        <Inline gap={4}>
-          <NavLink text="Home" />
-          <NavLink text="Case Studies" />
-          <NavLink text="Interactive Demo" active />
-
-          <Button size="sm" tone="primary" variant="solid" shape="pill">
-            Sign In
-          </Button>
-        </Inline>
-      </Inline>
-    ),
+  parameters: {
+    layout: "fullscreen",
   },
-  // Mount inside a taller scrolling sandbox wrapper to showcase the sticky pin mechanics
-  render: (args) => (
-    <div style={{ background: "#f3f4f6", minHeight: "150vh" }}>
-      <NavBar {...args} />
-
-      <div
+  argTypes: {
+    variant: {
+      control: "inline-radio",
+      options: ["scroll-morph", "hero", "surface"],
+    },
+    morphDistance: {
+      control: { type: "range", min: 120, max: 700, step: 20 },
+    },
+    heroBlurPx: {
+      name: "Hero Blur (px)",
+      control: { type: "range", min: 0, max: 32, step: 2 },
+    },
+    heroTopOpacity: {
+      name: "Hero Top Opacity",
+      control: { type: "range", min: 0, max: 1, step: 0.05 },
+    },
+    heroMaskStopPct: {
+      name: "Feather Solid Stop (%)",
+      control: { type: "range", min: 0, max: 100, step: 5 },
+    },
+  },
+  args: {
+    variant: "scroll-morph",
+    morphDistance: 360,
+    heroBlurPx: 14,
+    heroTopOpacity: 0.72,
+    heroMaskStopPct: 55,
+    brand: <span>brynmawr.design</span>,
+    items: sampleItems,
+    actions: (
+      <button
+        type="button"
         style={{
-          padding: "48px 24px",
-          textAlign: "center",
-          fontFamily: "sans-serif",
+          padding: "0.375rem 0.875rem",
+          borderRadius: "9999px",
+          border: "1px solid currentColor",
+          background: "transparent",
+          color: "inherit",
+          fontSize: "0.875rem",
+          fontWeight: 500,
+          cursor: "pointer",
         }}
       >
-        <p style={{ color: "#6b7280" }}>
-          👇 Scroll down the viewport canvas layer to verify that the navbar
-          locks smoothly at top=0 bounds!
-        </p>
+        Contact
+      </button>
+    ),
+  },
+});
 
-        {/* Structural spacing block markers */}
-        <div
+export const ScrollMorphPlayground = meta.story({
+  render: (args) => {
+    const { heroBlurPx, heroTopOpacity, heroMaskStopPct, style, ...navProps } =
+      args as NavBarPlaygroundArgs;
+
+    const customVars = {
+      ...style,
+      "--hero-blur": `${heroBlurPx}px`,
+      "--hero-bg-top": `rgb(10 10 12 / ${heroTopOpacity})`,
+      "--hero-mask-stop": `${heroMaskStopPct}%`,
+    } as CSSProperties;
+
+    return (
+      <div>
+        <NavBar {...navProps} style={customVars} />
+
+        {/* Placeholder dark hero canvas */}
+        <section
           style={{
-            height: "800px",
-            margin: "40px 0",
-            background: "linear-gradient(180deg, #fff 0%, #e5e7eb 100%)",
-            borderRadius: "12px",
-            border: "1px dashed #d1d5db",
+            height: "440px",
+            paddingTop: "4rem",
+            background:
+              "radial-gradient(circle at 20% 25%, #1e293b 0%, #090d16 70%)",
+            display: "grid",
+            placeItems: "center",
+            color: "#cbd5e1",
+            textAlign: "center",
           }}
-        />
+        >
+          <div>
+            <p style={{ fontSize: "1.25rem", fontWeight: 600, margin: 0 }}>
+              Dark Hero Region
+            </p>
+            <p
+              style={{
+                fontSize: "0.875rem",
+                opacity: 0.75,
+                marginTop: "0.5rem",
+              }}
+            >
+              Scroll down to watch the navbar morph into the light surface bar
+            </p>
+          </div>
+        </section>
 
-        <p style={{ color: "#9ca3af" }}>
-          End of telemetry scroll viewport matrix container area.
-        </p>
+        {/* Placeholder light analytics surface */}
+        <section
+          style={{
+            minHeight: "140vh",
+            background: "#f8fafc",
+            padding: "2rem 1.5rem",
+          }}
+        >
+          <div
+            style={{
+              maxWidth: "80rem",
+              marginInline: "auto",
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+              gap: "1rem",
+            }}
+          >
+            {Array.from({ length: 8 }).map((_, idx) => (
+              <div
+                key={idx}
+                style={{
+                  height: "180px",
+                  borderRadius: "10px",
+                  background: "#ffffff",
+                  border: "1px solid #e2e8f0",
+                  padding: "1rem",
+                  color: "#64748b",
+                  fontSize: "0.875rem",
+                }}
+              >
+                Metric Card {idx + 1}
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    );
+  },
+});
+
+export const SurfaceOnly = meta.story({
+  args: {
+    variant: "surface",
+  },
+  render: (args) => (
+    <div
+      style={{ minHeight: "120vh", background: "#f8fafc", paddingTop: "5rem" }}
+    >
+      <NavBar {...args} />
+      <div
+        style={{
+          maxWidth: "80rem",
+          marginInline: "auto",
+          paddingInline: "1.5rem",
+        }}
+      >
+        Standard sticky surface navbar over light content.
       </div>
     </div>
   ),

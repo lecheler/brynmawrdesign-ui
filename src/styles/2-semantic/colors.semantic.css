@@ -36,6 +36,6 @@
   --color-caution-hover: var(--color-yellow-600);
 
   /* Neutral */
-  --color-neutral: var(--color-gray-50);
-  --color-neutral-hover: var(--color-gray-200);
+  --color-neutral: var(--color-gray-600);
+  --color-neutral-hover: var(--color-gray-700);
 }

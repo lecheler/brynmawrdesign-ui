@@ -1,33 +1,77 @@
 // src/components/Layout/NavBar/NavBar.tsx
 import * as React from "react";
-import {
-  LayoutContainer,
-  type ContainerSize,
-} from "../LayoutContainer/LayoutContainer";
+import type { CSSProperties, ReactNode } from "react";
 import "./NavBar.css";
 
-export interface NavBarProps extends React.HTMLAttributes<HTMLElement> {
-  containerSize?: ContainerSize; // Forwards max width bounds straight to LayoutContainer
-  sticky?: boolean; // Toggles fixed position tracking at the top of the viewport
-  children: React.ReactNode;
+export type NavBarVariant = "surface" | "hero" | "scroll-morph";
+
+export interface NavBarItem {
+  label: string;
+  href: string;
+  active?: boolean;
+}
+
+export interface NavBarProps {
+  /** Brand element or site title rendered on the left */
+  brand?: ReactNode;
+  /** Navigation links */
+  items?: NavBarItem[];
+  /** Right-side slot for buttons, theme toggles, or profile menus */
+  actions?: ReactNode;
+  /** Visual mode: static surface, static dark hero, or continuous scroll transition */
+  variant?: NavBarVariant;
+  /** Scroll distance in px over which `scroll-morph` completes */
+  morphDistance?: number;
+  className?: string;
+  style?: CSSProperties;
+  "aria-label"?: string;
 }
 
 export function NavBar({
-  containerSize = "xl", // Dashboard layouts generally thrive on wider constraints
-  sticky = true, // Contemporary apps default to sticky navigation bars
-  children,
-  className = "",
-  ...props
+  brand,
+  items = [],
+  actions,
+  variant = "surface",
+  morphDistance,
+  className,
+  style,
+  "aria-label": ariaLabel = "Primary",
 }: NavBarProps) {
+  const mergedStyle = {
+    ...style,
+    ...(morphDistance !== undefined
+      ? ({ "--morph-distance": `${morphDistance}px` } as CSSProperties)
+      : {}),
+  };
+
   return (
     <nav
-      className={`bmd-navbar ${className}`}
-      data-sticky={sticky || undefined}
-      {...props}
+      aria-label={ariaLabel}
+      data-variant={variant}
+      className={["bmd-navbar", className].filter(Boolean).join(" ")}
+      style={mergedStyle}
     >
-      <LayoutContainer size={containerSize}>
-        <div className="bmd-navbar-inner">{children}</div>
-      </LayoutContainer>
+      <div className="bmd-navbar__inner">
+        {brand && <div className="bmd-navbar__brand">{brand}</div>}
+
+        {items.length > 0 && (
+          <ul className="bmd-navbar__links">
+            {items.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  className="bmd-navbar__link"
+                  aria-current={item.active ? "page" : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {actions && <div className="bmd-navbar__actions">{actions}</div>}
+      </div>
     </nav>
   );
 }
