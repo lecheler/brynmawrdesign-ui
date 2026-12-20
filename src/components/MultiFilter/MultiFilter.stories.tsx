@@ -49,14 +49,28 @@ export const GeographyFilterExample = meta.story({
 
 export const VenueFilterExample = meta.story({
   render: (args) => {
-    const [selectedVenues, setSelectedVenues] = useState<string[]>(["msp"]);
+    const [selectedVenues, setSelectedVenues] = useState<string[]>([
+      "ChIJPR16Fogts1IRvoU0uRdtRws",
+      "ChIJ7wsPXkQts1IROVWRDmzlE_0",
+      "ChIJrQAu9uMp9ocR_uqNqcUyT1U",
+    ]);
     return (
-      <div style={{ maxWidth: "400px" }}>
+      <div>
         <MultiFilter
           {...args}
           value={selectedVenues}
           onChange={(next) => setSelectedVenues(next)}
         />
+        <pre
+          style={{
+            fontSize: "0.75rem",
+            backgroundColor: "#f5f5f5",
+            padding: "0.75rem",
+            borderRadius: "0.25rem",
+          }}
+        >
+          {JSON.stringify(selectedVenues, null, 2)}
+        </pre>
       </div>
     );
   },
@@ -75,6 +89,6 @@ export const VenueFilterExample = meta.story({
         };
       }),
 
-    size: "md"
+    size: "sm",
   },
 });

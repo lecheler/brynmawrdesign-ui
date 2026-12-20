@@ -4,8 +4,9 @@
 :root {
   /* Surfaces */
   --color-surface: #ffffff;
+  /* #f3f5f6 */
   --color-surface-subtle: var(--color-gray-50);
-  --color-surface-strong: var(--color-gray-500);
+  --color-surface-strong: var(--color-gray-600);
   --color-surface-overlay: var(--color-gray-900-trans-10);
 
   /* Text */
@@ -37,5 +38,5 @@
 
   /* Neutral */
   --color-neutral: var(--color-gray-600);
-  --color-neutral-hover: var(--color-gray-700);
+  --color-neutral-hover: var(--color-gray-800);
 }
