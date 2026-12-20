@@ -9935,13 +9935,18 @@ var CheckboxGroup = ({
           {
             className: "bmd-checkbox-dismiss",
             role: "button",
-            "aria-label": `Remove ${option.label}`,
-            onClick: (e) => {
-              e.preventDefault();
-              handleToggle(option.value);
-            }
+            "aria-label": `Remove ${option.label}`
           },
-          /* @__PURE__ */ React18.createElement(Icon, { name: "x" })
+          /* @__PURE__ */ React18.createElement(
+            Icon,
+            {
+              name: "x",
+              onClick: (e) => {
+                e.preventDefault();
+                handleToggle(option.value);
+              }
+            }
+          )
         )
       );
     })
@@ -9990,7 +9995,7 @@ var MultiFilter = ({
       }
     }
   };
-  return /* @__PURE__ */ React19.createElement(Stack, { gap: 3 }, /* @__PURE__ */ React19.createElement(Stack, { gap: 1 }, label && /* @__PURE__ */ React19.createElement("label", { htmlFor: inputId, style: { font: "var(--type-ui-label)" } }, label), /* @__PURE__ */ React19.createElement("datalist", { id: datalistId }, options.map((opt) => /* @__PURE__ */ React19.createElement("option", { key: opt.value, value: opt.searchString }))), /* @__PURE__ */ React19.createElement(
+  return /* @__PURE__ */ React19.createElement(Stack, { gap: 3 }, /* @__PURE__ */ React19.createElement(Stack, { gap: 1 }, label && /* @__PURE__ */ React19.createElement(Text, { variant: "label" }, label), /* @__PURE__ */ React19.createElement("datalist", { id: datalistId }, options.map((opt) => /* @__PURE__ */ React19.createElement("option", { key: opt.value, value: opt.searchString }))), /* @__PURE__ */ React19.createElement(
     Input,
     {
       id: inputId,
@@ -10001,24 +10006,6 @@ var MultiFilter = ({
       onChange: (val) => handleSearchInput(val.toString()),
       value: searchValue,
       inputSize: size
-    }
-  )), /* @__PURE__ */ React19.createElement(Inline, { gap: 4, align: "center" }, /* @__PURE__ */ React19.createElement(
-    "div",
-    {
-      style: {
-        flex: 1,
-        height: "1px",
-        backgroundColor: "var(--color-border)"
-      }
-    }
-  ), /* @__PURE__ */ React19.createElement("div", { style: { font: "var(--type-ui-sublabel)" } }, "selected"), /* @__PURE__ */ React19.createElement(
-    "div",
-    {
-      style: {
-        flex: 1,
-        height: "1px",
-        backgroundColor: "var(--color-border)"
-      }
     }
   )), activeCheckboxOptions.length > 0 && /* @__PURE__ */ React19.createElement(
     CheckboxGroup,

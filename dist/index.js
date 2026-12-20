@@ -9973,13 +9973,18 @@ var CheckboxGroup = ({
           {
             className: "bmd-checkbox-dismiss",
             role: "button",
-            "aria-label": `Remove ${option.label}`,
-            onClick: (e) => {
-              e.preventDefault();
-              handleToggle(option.value);
-            }
+            "aria-label": `Remove ${option.label}`
           },
-          /* @__PURE__ */ import_react33.default.createElement(Icon, { name: "x" })
+          /* @__PURE__ */ import_react33.default.createElement(
+            Icon,
+            {
+              name: "x",
+              onClick: (e) => {
+                e.preventDefault();
+                handleToggle(option.value);
+              }
+            }
+          )
         )
       );
     })
@@ -10028,7 +10033,7 @@ var MultiFilter = ({
       }
     }
   };
-  return /* @__PURE__ */ import_react34.default.createElement(Stack, { gap: 3 }, /* @__PURE__ */ import_react34.default.createElement(Stack, { gap: 1 }, label && /* @__PURE__ */ import_react34.default.createElement("label", { htmlFor: inputId, style: { font: "var(--type-ui-label)" } }, label), /* @__PURE__ */ import_react34.default.createElement("datalist", { id: datalistId }, options.map((opt) => /* @__PURE__ */ import_react34.default.createElement("option", { key: opt.value, value: opt.searchString }))), /* @__PURE__ */ import_react34.default.createElement(
+  return /* @__PURE__ */ import_react34.default.createElement(Stack, { gap: 3 }, /* @__PURE__ */ import_react34.default.createElement(Stack, { gap: 1 }, label && /* @__PURE__ */ import_react34.default.createElement(Text, { variant: "label" }, label), /* @__PURE__ */ import_react34.default.createElement("datalist", { id: datalistId }, options.map((opt) => /* @__PURE__ */ import_react34.default.createElement("option", { key: opt.value, value: opt.searchString }))), /* @__PURE__ */ import_react34.default.createElement(
     Input,
     {
       id: inputId,
@@ -10039,24 +10044,6 @@ var MultiFilter = ({
       onChange: (val) => handleSearchInput(val.toString()),
       value: searchValue,
       inputSize: size
-    }
-  )), /* @__PURE__ */ import_react34.default.createElement(Inline, { gap: 4, align: "center" }, /* @__PURE__ */ import_react34.default.createElement(
-    "div",
-    {
-      style: {
-        flex: 1,
-        height: "1px",
-        backgroundColor: "var(--color-border)"
-      }
-    }
-  ), /* @__PURE__ */ import_react34.default.createElement("div", { style: { font: "var(--type-ui-sublabel)" } }, "selected"), /* @__PURE__ */ import_react34.default.createElement(
-    "div",
-    {
-      style: {
-        flex: 1,
-        height: "1px",
-        backgroundColor: "var(--color-border)"
-      }
     }
   )), activeCheckboxOptions.length > 0 && /* @__PURE__ */ import_react34.default.createElement(
     CheckboxGroup,

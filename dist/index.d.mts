@@ -31,7 +31,7 @@ interface StackProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 declare function Stack({ gap, align, children, className, ...props }: StackProps): React.JSX.Element;
 
-type GridColumns = 1 | 2 | 3 | 4;
+type GridColumns = 1 | 2 | 3 | 4 | 5;
 type GridGap = 0 | 1 | 2 | 3 | 4 | 6 | 8;
 interface GridProps extends React.HTMLAttributes<HTMLDivElement> {
     columns?: GridColumns;
