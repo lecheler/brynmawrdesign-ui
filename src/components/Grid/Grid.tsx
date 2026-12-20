@@ -1,7 +1,7 @@
 import * as React from "react";
 import "./Grid.css";
 
-export type GridColumns = 1 | 2 | 3 | 4;
+export type GridColumns = 1 | 2 | 3 | 4 | 5;
 export type GridGap = 0 | 1 | 2 | 3 | 4 | 6 | 8;
 
 export interface GridProps extends React.HTMLAttributes<HTMLDivElement> {

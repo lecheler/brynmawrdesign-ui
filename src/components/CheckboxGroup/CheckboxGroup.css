@@ -20,21 +20,20 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-1, 0.25rem);
-  padding: var(--space-1, 0.25rem) var(--space-3, 0.75rem)
-    var(--space-1, 0.25rem) var(--space-3, 0.25rem);
+  padding: var(--space-2, 0.5rem) var(--space-4, 1rem);
   border: 1px solid var(--color-border, #d1d5db);
   border-radius: var(--radius-full, 9999px); /* Perfect pill round borders */
-  /* background-color: var(--color-bg-surface, #ffffff); */
-  color: var(--color-text-main, #374151);
+  background-color: var(--color-bg-surface, #ffffff);
+  color: var(--color-text-main);
   font: var(--type-ui-sublabel);
-  font-weight: var(--font-weight-medium, 500);
+
   cursor: pointer;
   transition: all 0.2s ease-in-out;
   user-select: none;
 }
 
 .bmd-checkbox-item:hover {
-  background-color: var(--color-bg-surface-dim);
+  background-color: var(--color-surface-subtle);
   border-color: var(--color-border-bright, #9ca3af);
 }
 
@@ -48,8 +47,9 @@
      Uses your custom background token variable if passed from React.
      Falls back to your core brand accent blue if no custom color token is specified.
   */
-  background-color: var(--bmd-pill-bg, var(--tone-neutral));
-  border-color: var(--bmd-pill-bg, var(--tone-neutral));
+  background-color: var(--color-accent);
+  border-color: var(--color-border-subtle);
+  color: var(--color-text-inverse);
 }
 
 .bmd-checkbox-item[data-state="checked"]:hover {
@@ -63,18 +63,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  /* margin-left: var(--space-1, 4px); */
-  padding: 2px;
+  margin-left: var(--space-1);
+  /* padding: var(--space-1); */
   font-size: var(--font-size-2, 0.75rem);
   line-height: 1;
-  border-radius: 50%;
-  background-color: var(--tone-neutral);
-  color: var(--color-text-main);
+  /* border-radius: 50%;
+  background-color: var(--color-accent); */
+  color: var(--color-text-inverse);
   transition: all 0.15s ease-in-out;
 }
 
 .bmd-checkbox-dismiss:hover {
-  background-color: var(--tone-neutral-hover);
-  color: var(--color-text-inverse);
   transform: scale(1.1);
 }

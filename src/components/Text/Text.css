@@ -31,10 +31,8 @@
 
 .bmd-text[data-variant="code"] {
   font: var(--type-code-block);
-  background-color: var(
-    --color-bg-surface-dim
-  ); /* Clean code capsule backgrounds */
-  padding: 0.125rem 0.25rem;
+  background-color: var(--color-surface-subtle);
+  padding: var(--space-2);
   border-radius: var(--radius-sm);
 }
 

@@ -86,12 +86,14 @@ export const CheckboxGroup = ({
                 className="bmd-checkbox-dismiss"
                 role="button"
                 aria-label={`Remove ${option.label}`}
-                onClick={(e) => {
-                  e.preventDefault(); // Prevents double-triggering checkbox clicks
-                  handleToggle(option.value);
-                }}
               >
-                <Icon name="x" />
+                <Icon
+                  name="x"
+                  onClick={(e) => {
+                    e.preventDefault(); // Prevents double-triggering checkbox clicks
+                    handleToggle(option.value);
+                  }}
+                />
               </span>
             )}
           </label>

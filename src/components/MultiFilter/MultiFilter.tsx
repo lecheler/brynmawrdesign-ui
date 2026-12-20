@@ -3,6 +3,7 @@ import { Stack } from "../Stack/Stack";
 import { Input, InputSize } from "../Input/Input";
 import { CheckboxGroup } from "../CheckboxGroup/CheckboxGroup";
 import { Inline } from "../Inline/Inline";
+import { Text } from "../Text/Text";
 
 export interface MultiFilterOption {
   label: string; // The display name inside the checkboxes/chips (e.g., "The Fillmore")
@@ -84,11 +85,7 @@ export const MultiFilter = ({
   return (
     <Stack gap={3}>
       <Stack gap={1}>
-        {label && (
-          <label htmlFor={inputId} style={{ font: "var(--type-ui-label)" }}>
-            {label}
-          </label>
-        )}
+        {label && <Text variant="label">{label}</Text>}
 
         {/* Dynamic HTML5 Search Datalist anchor track */}
         <datalist id={datalistId}>
@@ -108,23 +105,6 @@ export const MultiFilter = ({
           inputSize={size}
         />
       </Stack>
-      <Inline gap={4} align="center">
-        <div
-          style={{
-            flex: 1,
-            height: "1px",
-            backgroundColor: "var(--color-border)",
-          }}
-        />
-        <div style={{ font: "var(--type-ui-sublabel)" }}>selected</div>
-        <div
-          style={{
-            flex: 1,
-            height: "1px",
-            backgroundColor: "var(--color-border)",
-          }}
-        />
-      </Inline>
 
       {/* The Selected Tray: Only mounts if at least one checkbox filter is engaged */}
       {activeCheckboxOptions.length > 0 && (
