@@ -10447,6 +10447,7 @@ var import_react41 = __toESM(require("react"));
 var Sidebar = ({
   isOpen,
   onClose,
+  topOffset = "0px",
   header,
   footer,
   children,
@@ -10454,12 +10455,15 @@ var Sidebar = ({
 }) => {
   (0, import_react41.useEffect)(() => {
     if (!isOpen) return;
+    const isMobile = window.innerWidth < 768;
     const handleKeyDown = (e) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape" && isMobile) {
+        onClose();
+      }
     };
     document.addEventListener("keydown", handleKeyDown);
     const prevOverflow = document.body.style.overflow;
-    if (window.innerWidth < 768) {
+    if (isMobile) {
       document.body.style.overflow = "hidden";
     }
     return () => {
@@ -10478,20 +10482,20 @@ var Sidebar = ({
     "aside",
     {
       className: `bmd-sidebar ${isOpen ? "is-open" : ""} ${className}`.trim(),
-      "aria-label": "Sidebar navigation"
+      style: { "--sidebar-top": topOffset },
+      "aria-label": "Sidebar navigation",
+      "aria-hidden": !isOpen
     },
-    header && /* @__PURE__ */ import_react41.default.createElement("div", { className: "bmd-sidebar__header" }, /* @__PURE__ */ import_react41.default.createElement("div", { className: "bmd-sidebar__header-content" }, header), /* @__PURE__ */ import_react41.default.createElement(
+    /* @__PURE__ */ import_react41.default.createElement("div", { className: "bmd-sidebar__inner" }, header && /* @__PURE__ */ import_react41.default.createElement("div", { className: "bmd-sidebar__header" }, /* @__PURE__ */ import_react41.default.createElement("div", { className: "bmd-sidebar__header-content" }, header), /* @__PURE__ */ import_react41.default.createElement(
       "button",
       {
         type: "button",
         className: "bmd-sidebar__close-btn",
         onClick: onClose,
-        "aria-label": "Close navigation"
+        "aria-label": "Close sidebar"
       },
       "\u2715"
-    )),
-    /* @__PURE__ */ import_react41.default.createElement("nav", { className: "bmd-sidebar__body" }, children),
-    footer && /* @__PURE__ */ import_react41.default.createElement("div", { className: "bmd-sidebar__footer" }, footer)
+    )), /* @__PURE__ */ import_react41.default.createElement("nav", { className: "bmd-sidebar__body" }, children), footer && /* @__PURE__ */ import_react41.default.createElement("div", { className: "bmd-sidebar__footer" }, footer))
   ));
 };
 // Annotate the CommonJS export names for ESM import in node:
