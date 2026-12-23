@@ -10335,6 +10335,125 @@ var BarChart = ({ height = 500, ...props }) => {
     );
   })));
 };
+
+// src/components/Disclosure/Disclosure.tsx
+import React24, { useId as useId4, useState as useState5 } from "react";
+var Disclosure = ({
+  label,
+  icon,
+  children,
+  defaultOpen = false,
+  open: controlledOpen,
+  onOpenChange,
+  variant = "default",
+  className = ""
+}) => {
+  const [uncontrolledOpen, setUncontrolledOpen] = useState5(defaultOpen);
+  const panelId = useId4();
+  const isControlled = controlledOpen !== void 0;
+  const isOpen = isControlled ? controlledOpen : uncontrolledOpen;
+  const handleToggle = () => {
+    const nextState = !isOpen;
+    if (!isControlled) {
+      setUncontrolledOpen(nextState);
+    }
+    onOpenChange == null ? void 0 : onOpenChange(nextState);
+  };
+  return /* @__PURE__ */ React24.createElement(
+    "div",
+    {
+      className: `bmd-disclosure bmd-disclosure--${variant} ${className}`.trim(),
+      "data-open": isOpen
+    },
+    /* @__PURE__ */ React24.createElement(
+      "button",
+      {
+        type: "button",
+        className: "bmd-disclosure__trigger",
+        "aria-expanded": isOpen,
+        "aria-controls": panelId,
+        onClick: handleToggle
+      },
+      /* @__PURE__ */ React24.createElement(
+        "svg",
+        {
+          className: "bmd-disclosure__chevron",
+          width: "12",
+          height: "12",
+          viewBox: "0 0 12 12",
+          fill: "none",
+          "aria-hidden": "true"
+        },
+        /* @__PURE__ */ React24.createElement(
+          "path",
+          {
+            d: "M4.5 2.5L8 6L4.5 9.5",
+            stroke: "currentColor",
+            strokeWidth: "1.5",
+            strokeLinecap: "round",
+            strokeLinejoin: "round"
+          }
+        )
+      ),
+      icon && /* @__PURE__ */ React24.createElement("span", { className: "bmd-disclosure__icon" }, icon),
+      /* @__PURE__ */ React24.createElement("span", { className: "bmd-disclosure__label" }, label)
+    ),
+    /* @__PURE__ */ React24.createElement("div", { id: panelId, className: "bmd-disclosure__panel" }, /* @__PURE__ */ React24.createElement("div", { className: "bmd-disclosure__content" }, children))
+  );
+};
+
+// src/components/Sidebar/Sidebar.tsx
+import React25, { useEffect as useEffect10 } from "react";
+var Sidebar = ({
+  isOpen,
+  onClose,
+  header,
+  footer,
+  children,
+  className = ""
+}) => {
+  useEffect10(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    const prevOverflow = document.body.style.overflow;
+    if (window.innerWidth < 768) {
+      document.body.style.overflow = "hidden";
+    }
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpen, onClose]);
+  return /* @__PURE__ */ React25.createElement(React25.Fragment, null, /* @__PURE__ */ React25.createElement(
+    "div",
+    {
+      className: `bmd-sidebar__backdrop ${isOpen ? "is-open" : ""}`,
+      onClick: onClose,
+      "aria-hidden": "true"
+    }
+  ), /* @__PURE__ */ React25.createElement(
+    "aside",
+    {
+      className: `bmd-sidebar ${isOpen ? "is-open" : ""} ${className}`.trim(),
+      "aria-label": "Sidebar navigation"
+    },
+    header && /* @__PURE__ */ React25.createElement("div", { className: "bmd-sidebar__header" }, /* @__PURE__ */ React25.createElement("div", { className: "bmd-sidebar__header-content" }, header), /* @__PURE__ */ React25.createElement(
+      "button",
+      {
+        type: "button",
+        className: "bmd-sidebar__close-btn",
+        onClick: onClose,
+        "aria-label": "Close navigation"
+      },
+      "\u2715"
+    )),
+    /* @__PURE__ */ React25.createElement("nav", { className: "bmd-sidebar__body" }, children),
+    footer && /* @__PURE__ */ React25.createElement("div", { className: "bmd-sidebar__footer" }, footer)
+  ));
+};
 export {
   BarChart,
   Button,
@@ -10344,6 +10463,7 @@ export {
   CardHeader,
   CardRoot,
   CheckboxGroup,
+  Disclosure,
   Grid,
   Heading,
   Icon,
@@ -10357,6 +10477,7 @@ export {
   Pie,
   PlaceAutocomplete,
   Select,
+  Sidebar,
   Stack,
   Table2 as Table,
   Text

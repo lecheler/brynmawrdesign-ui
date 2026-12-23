@@ -37,6 +37,7 @@ __export(index_exports, {
   CardHeader: () => CardHeader,
   CardRoot: () => CardRoot,
   CheckboxGroup: () => CheckboxGroup,
+  Disclosure: () => Disclosure,
   Grid: () => Grid,
   Heading: () => Heading,
   Icon: () => Icon,
@@ -50,6 +51,7 @@ __export(index_exports, {
   Pie: () => Pie,
   PlaceAutocomplete: () => PlaceAutocomplete,
   Select: () => Select,
+  Sidebar: () => Sidebar,
   Stack: () => Stack,
   Table: () => Table2,
   Text: () => Text
@@ -10373,6 +10375,125 @@ var BarChart = ({ height = 500, ...props }) => {
     );
   })));
 };
+
+// src/components/Disclosure/Disclosure.tsx
+var import_react40 = __toESM(require("react"));
+var Disclosure = ({
+  label,
+  icon,
+  children,
+  defaultOpen = false,
+  open: controlledOpen,
+  onOpenChange,
+  variant = "default",
+  className = ""
+}) => {
+  const [uncontrolledOpen, setUncontrolledOpen] = (0, import_react40.useState)(defaultOpen);
+  const panelId = (0, import_react40.useId)();
+  const isControlled = controlledOpen !== void 0;
+  const isOpen = isControlled ? controlledOpen : uncontrolledOpen;
+  const handleToggle = () => {
+    const nextState = !isOpen;
+    if (!isControlled) {
+      setUncontrolledOpen(nextState);
+    }
+    onOpenChange == null ? void 0 : onOpenChange(nextState);
+  };
+  return /* @__PURE__ */ import_react40.default.createElement(
+    "div",
+    {
+      className: `bmd-disclosure bmd-disclosure--${variant} ${className}`.trim(),
+      "data-open": isOpen
+    },
+    /* @__PURE__ */ import_react40.default.createElement(
+      "button",
+      {
+        type: "button",
+        className: "bmd-disclosure__trigger",
+        "aria-expanded": isOpen,
+        "aria-controls": panelId,
+        onClick: handleToggle
+      },
+      /* @__PURE__ */ import_react40.default.createElement(
+        "svg",
+        {
+          className: "bmd-disclosure__chevron",
+          width: "12",
+          height: "12",
+          viewBox: "0 0 12 12",
+          fill: "none",
+          "aria-hidden": "true"
+        },
+        /* @__PURE__ */ import_react40.default.createElement(
+          "path",
+          {
+            d: "M4.5 2.5L8 6L4.5 9.5",
+            stroke: "currentColor",
+            strokeWidth: "1.5",
+            strokeLinecap: "round",
+            strokeLinejoin: "round"
+          }
+        )
+      ),
+      icon && /* @__PURE__ */ import_react40.default.createElement("span", { className: "bmd-disclosure__icon" }, icon),
+      /* @__PURE__ */ import_react40.default.createElement("span", { className: "bmd-disclosure__label" }, label)
+    ),
+    /* @__PURE__ */ import_react40.default.createElement("div", { id: panelId, className: "bmd-disclosure__panel" }, /* @__PURE__ */ import_react40.default.createElement("div", { className: "bmd-disclosure__content" }, children))
+  );
+};
+
+// src/components/Sidebar/Sidebar.tsx
+var import_react41 = __toESM(require("react"));
+var Sidebar = ({
+  isOpen,
+  onClose,
+  header,
+  footer,
+  children,
+  className = ""
+}) => {
+  (0, import_react41.useEffect)(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    const prevOverflow = document.body.style.overflow;
+    if (window.innerWidth < 768) {
+      document.body.style.overflow = "hidden";
+    }
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isOpen, onClose]);
+  return /* @__PURE__ */ import_react41.default.createElement(import_react41.default.Fragment, null, /* @__PURE__ */ import_react41.default.createElement(
+    "div",
+    {
+      className: `bmd-sidebar__backdrop ${isOpen ? "is-open" : ""}`,
+      onClick: onClose,
+      "aria-hidden": "true"
+    }
+  ), /* @__PURE__ */ import_react41.default.createElement(
+    "aside",
+    {
+      className: `bmd-sidebar ${isOpen ? "is-open" : ""} ${className}`.trim(),
+      "aria-label": "Sidebar navigation"
+    },
+    header && /* @__PURE__ */ import_react41.default.createElement("div", { className: "bmd-sidebar__header" }, /* @__PURE__ */ import_react41.default.createElement("div", { className: "bmd-sidebar__header-content" }, header), /* @__PURE__ */ import_react41.default.createElement(
+      "button",
+      {
+        type: "button",
+        className: "bmd-sidebar__close-btn",
+        onClick: onClose,
+        "aria-label": "Close navigation"
+      },
+      "\u2715"
+    )),
+    /* @__PURE__ */ import_react41.default.createElement("nav", { className: "bmd-sidebar__body" }, children),
+    footer && /* @__PURE__ */ import_react41.default.createElement("div", { className: "bmd-sidebar__footer" }, footer)
+  ));
+};
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {
   BarChart,
@@ -10383,6 +10504,7 @@ var BarChart = ({ height = 500, ...props }) => {
   CardHeader,
   CardRoot,
   CheckboxGroup,
+  Disclosure,
   Grid,
   Heading,
   Icon,
@@ -10396,6 +10518,7 @@ var BarChart = ({ height = 500, ...props }) => {
   Pie,
   PlaceAutocomplete,
   Select,
+  Sidebar,
   Stack,
   Table,
   Text

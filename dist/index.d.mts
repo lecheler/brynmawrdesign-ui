@@ -308,4 +308,30 @@ interface BarChartProps {
 /** Primary UI component for user interaction */
 declare const BarChart: ({ height, ...props }: BarChartProps) => React__default.JSX.Element;
 
-export { BarChart, type BarChartItem, type BarChartProps, Button, type ButtonShape, type ButtonSize, type ButtonTone, type ButtonVariant, Card, CardBody, CardFooter, CardHeader, type CardProps, CardRoot, type CardSectionProps, CheckboxGroup, type CheckboxOption, type ContainerSize, Grid, type GridColumns, type GridGap, type GridProps, Heading, type HeadingLevel, type HeadingProps, type HeadingTag, Icon, type IconName, type IconProps, Inline, type InlineAlign, type InlineGap, type InlineJustify, type InlineProps, Input, type InputSize, LayoutContainer, type LayoutContainerProps, Map$1 as Map, type MapMarkerData, Modal, type ModalProps, MultiFilter, type MultiFilterOption, NavBar, type NavBarItem, type NavBarProps, type NavBarVariant, Pie, type PieData, PlaceAutocomplete, type PlaceAutocompleteProps, type PlaceSelection, Select, type SelectSize, Stack, type StackAlign, type StackGap, type StackProps, Table, type TableColumn, type TableColumnMeta, Text, type TextProps, type TextTag, type TextVariant };
+interface DisclosureProps {
+    label: React__default.ReactNode;
+    icon?: React__default.ReactNode;
+    children: React__default.ReactNode;
+    defaultOpen?: boolean;
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    variant?: "default" | "section";
+    className?: string;
+}
+declare const Disclosure: React__default.FC<DisclosureProps>;
+
+interface SidebarProps {
+    /** Controls drawer visibility on mobile screens */
+    isOpen: boolean;
+    /** Callback fired when backdrop, close button, or Escape is triggered */
+    onClose: () => void;
+    /** Optional header slot (logo, title, mobile close button) */
+    header?: React__default.ReactNode;
+    /** Optional footer slot */
+    footer?: React__default.ReactNode;
+    children: React__default.ReactNode;
+    className?: string;
+}
+declare const Sidebar: React__default.FC<SidebarProps>;
+
+export { BarChart, type BarChartItem, type BarChartProps, Button, type ButtonShape, type ButtonSize, type ButtonTone, type ButtonVariant, Card, CardBody, CardFooter, CardHeader, type CardProps, CardRoot, type CardSectionProps, CheckboxGroup, type CheckboxOption, type ContainerSize, Disclosure, type DisclosureProps, Grid, type GridColumns, type GridGap, type GridProps, Heading, type HeadingLevel, type HeadingProps, type HeadingTag, Icon, type IconName, type IconProps, Inline, type InlineAlign, type InlineGap, type InlineJustify, type InlineProps, Input, type InputSize, LayoutContainer, type LayoutContainerProps, Map$1 as Map, type MapMarkerData, Modal, type ModalProps, MultiFilter, type MultiFilterOption, NavBar, type NavBarItem, type NavBarProps, type NavBarVariant, Pie, type PieData, PlaceAutocomplete, type PlaceAutocompleteProps, type PlaceSelection, Select, type SelectSize, Sidebar, type SidebarProps, Stack, type StackAlign, type StackGap, type StackProps, Table, type TableColumn, type TableColumnMeta, Text, type TextProps, type TextTag, type TextVariant };

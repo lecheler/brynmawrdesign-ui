@@ -24,7 +24,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "gen:component": "node scripts/create-component.mjs"
   },
   "dependencies": {
     "@googlemaps/js-api-loader": "^2.1.3",
