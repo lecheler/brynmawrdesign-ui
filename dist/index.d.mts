@@ -321,13 +321,13 @@ interface DisclosureProps {
 declare const Disclosure: React__default.FC<DisclosureProps>;
 
 interface SidebarProps {
-    /** Controls drawer visibility on mobile screens */
+    /** Controls visibility on both mobile (drawer) and desktop (collapsible column) */
     isOpen: boolean;
     /** Callback fired when backdrop, close button, or Escape is triggered */
     onClose: () => void;
-    /** Optional header slot (logo, title, mobile close button) */
+    /** Offset from top of viewport when sticky on desktop (e.g., '64px') */
+    topOffset?: string;
     header?: React__default.ReactNode;
-    /** Optional footer slot */
     footer?: React__default.ReactNode;
     children: React__default.ReactNode;
     className?: string;
