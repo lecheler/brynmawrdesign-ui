@@ -23,8 +23,6 @@
   z-index: 50;
   width: var(--sidebar-width);
   max-width: 85vw;
-  display: flex;
-  flex-direction: column;
   background-color: #f8fafc;
   border-right: 1px solid #e2e8f0;
   transform: translateX(-100%);
@@ -33,6 +31,13 @@
 
 .bmd-sidebar.is-open {
   transform: translateX(0);
+}
+
+.bmd-sidebar__inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .bmd-sidebar__header {
@@ -73,19 +78,34 @@
   border-top: 1px solid #e2e8f0;
 }
 
-/* Desktop: Persistent Sticky Column (>= 768px) */
+/* Desktop: Collapsible Sticky Column (>= 768px) */
 @media (min-width: 768px) {
-  .bmd-sidebar__backdrop,
-  .bmd-sidebar__close-btn {
+  .bmd-sidebar__backdrop {
     display: none;
   }
 
   .bmd-sidebar {
     position: sticky;
-    top: 0;
-    height: 100dvh;
+    top: var(--sidebar-top, 0px);
+    height: calc(100dvh - var(--sidebar-top, 0px));
+    width: 0;
+    max-width: none;
+    overflow: hidden;
+    border-right-width: 0;
     transform: none;
-    transition: none;
+    transition:
+      width 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-right-width 240ms ease;
     flex-shrink: 0;
+  }
+
+  .bmd-sidebar.is-open {
+    width: var(--sidebar-width);
+    border-right-width: 1px;
+  }
+
+  /* Keep inner content at full width so it clips cleanly instead of reflowing text */
+  .bmd-sidebar__inner {
+    width: var(--sidebar-width);
   }
 }

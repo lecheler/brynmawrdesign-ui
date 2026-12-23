@@ -2,13 +2,13 @@ import React, { useEffect } from "react";
 import "./Sidebar.css";
 
 export interface SidebarProps {
-  /** Controls drawer visibility on mobile screens */
+  /** Controls visibility on both mobile (drawer) and desktop (collapsible column) */
   isOpen: boolean;
   /** Callback fired when backdrop, close button, or Escape is triggered */
   onClose: () => void;
-  /** Optional header slot (logo, title, mobile close button) */
+  /** Offset from top of viewport when sticky on desktop (e.g., '64px') */
+  topOffset?: string;
   header?: React.ReactNode;
-  /** Optional footer slot */
   footer?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
@@ -17,22 +17,28 @@ export interface SidebarProps {
 export const Sidebar: React.FC<SidebarProps> = ({
   isOpen,
   onClose,
+  topOffset = "0px",
   header,
   footer,
   children,
   className = "",
 }) => {
-  // Close on Escape key & lock background scroll when open on mobile
   useEffect(() => {
     if (!isOpen) return;
 
+    const isMobile = window.innerWidth < 768;
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      // Only close on Escape automatically on mobile so desktop users don't accidentally dismiss filters
+      if (e.key === "Escape" && isMobile) {
+        onClose();
+      }
     };
 
     document.addEventListener("keydown", handleKeyDown);
     const prevOverflow = document.body.style.overflow;
-    if (window.innerWidth < 768) {
+
+    if (isMobile) {
       document.body.style.overflow = "hidden";
     }
 
@@ -53,25 +59,29 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
       <aside
         className={`bmd-sidebar ${isOpen ? "is-open" : ""} ${className}`.trim()}
+        style={{ "--sidebar-top": topOffset } as React.CSSProperties}
         aria-label="Sidebar navigation"
+        aria-hidden={!isOpen}
       >
-        {header && (
-          <div className="bmd-sidebar__header">
-            <div className="bmd-sidebar__header-content">{header}</div>
-            <button
-              type="button"
-              className="bmd-sidebar__close-btn"
-              onClick={onClose}
-              aria-label="Close navigation"
-            >
-              ✕
-            </button>
-          </div>
-        )}
+        <div className="bmd-sidebar__inner">
+          {header && (
+            <div className="bmd-sidebar__header">
+              <div className="bmd-sidebar__header-content">{header}</div>
+              <button
+                type="button"
+                className="bmd-sidebar__close-btn"
+                onClick={onClose}
+                aria-label="Close sidebar"
+              >
+                ✕
+              </button>
+            </div>
+          )}
 
-        <nav className="bmd-sidebar__body">{children}</nav>
+          <nav className="bmd-sidebar__body">{children}</nav>
 
-        {footer && <div className="bmd-sidebar__footer">{footer}</div>}
+          {footer && <div className="bmd-sidebar__footer">{footer}</div>}
+        </div>
       </aside>
     </>
   );
