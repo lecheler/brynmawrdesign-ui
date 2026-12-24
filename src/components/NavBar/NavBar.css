@@ -63,8 +63,8 @@
   position: fixed;
   top: 0;
   inset-inline: 0;
-  z-index: var(--z-sticky, 20);
-  height: var(--navbar-height, 4rem);
+  z-index: var(--z-index-sticky, 10);
+  height: 60px;
   color: var(--nav-fg);
   /* border-bottom: 1px solid var(--nav-border); */
   border-bottom: 3px solid black;
