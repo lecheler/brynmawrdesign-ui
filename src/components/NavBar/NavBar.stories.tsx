@@ -3,6 +3,14 @@ import React from "react";
 import type { CSSProperties } from "react";
 import preview from "../../../.storybook/preview";
 import { NavBar, type NavBarProps } from "./NavBar";
+import { LayoutContainer } from "../LayoutContainer/LayoutContainer";
+import { Button } from "../Button/Button";
+import { Heading } from "../Heading/Heading";
+import { Text } from "../Text/Text";
+import { Grid } from "../Grid/Grid";
+import { Card } from "../Card/Card";
+import { Hero } from "../Hero";
+import { Stack } from "../Stack/Stack";
 
 interface NavBarPlaygroundArgs extends NavBarProps {
   heroBlurPx: number;
@@ -52,23 +60,7 @@ const meta = preview.meta({
     heroMaskStopPct: 55,
     brand: <span>brynmawr.design</span>,
     items: sampleItems,
-    actions: (
-      <button
-        type="button"
-        style={{
-          padding: "0.375rem 0.875rem",
-          borderRadius: "9999px",
-          border: "1px solid currentColor",
-          background: "transparent",
-          color: "inherit",
-          fontSize: "0.875rem",
-          fontWeight: 500,
-          cursor: "pointer",
-        }}
-      >
-        Contact
-      </button>
-    ),
+    actions: <Button label="Contact" variant="outlined" shape="pill" />,
   },
 });
 
@@ -85,74 +77,40 @@ export const ScrollMorphPlayground = meta.story({
     } as CSSProperties;
 
     return (
-      <div>
+      <>
         <NavBar {...navProps} style={customVars} />
+        <Stack gap={8}>
+          <Hero
+            title="About the Team"
+            leadText="We are a team of experienced designers and digital creatives who love making youyr ideas come to life."
+            backgroundImageURL="https://bryn-mawr-design--assets.s3.us-east-1.amazonaws.com/media/luke-ms.jpeg"
+          />
 
-        {/* Placeholder dark hero canvas */}
-        <section
-          style={{
-            height: "440px",
-            paddingTop: "4rem",
-            background:
-              "radial-gradient(circle at 20% 25%, #1e293b 0%, #090d16 70%)",
-            display: "grid",
-            placeItems: "center",
-            color: "#cbd5e1",
-            textAlign: "center",
-          }}
-        >
-          <div>
-            <p style={{ fontSize: "1.25rem", fontWeight: 600, margin: 0 }}>
-              Dark Hero Region
-            </p>
-            <p
-              style={{
-                fontSize: "0.875rem",
-                opacity: 0.75,
-                marginTop: "0.5rem",
-              }}
-            >
-              Scroll down to watch the navbar morph into the light surface bar
-            </p>
-          </div>
-        </section>
+          {/* Placeholder light analytics surface */}
 
-        {/* Placeholder light analytics surface */}
-        <section
-          style={{
-            minHeight: "140vh",
-            background: "#f8fafc",
-            padding: "2rem 1.5rem",
-          }}
-        >
-          <div
-            style={{
-              maxWidth: "80rem",
-              marginInline: "auto",
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-              gap: "1rem",
-            }}
-          >
-            {Array.from({ length: 8 }).map((_, idx) => (
-              <div
-                key={idx}
-                style={{
-                  height: "180px",
-                  borderRadius: "10px",
-                  background: "#ffffff",
-                  border: "1px solid #e2e8f0",
-                  padding: "1rem",
-                  color: "#64748b",
-                  fontSize: "0.875rem",
-                }}
-              >
-                Metric Card {idx + 1}
-              </div>
-            ))}
-          </div>
-        </section>
-      </div>
+          <LayoutContainer size="full">
+            <Grid columns={3} gap={4}>
+              {Array.from({ length: 30 }).map((_, idx) => (
+                <Card variant="outlined" padding="sm">
+                  <Card.Header
+                    className="bmd-card__header--padded"
+                    style={{
+                      backgroundColor: "var(--tone-primary)",
+                    }}
+                  >
+                    <Heading level={3} style={{ color: "#fff" }}>
+                      Card {idx + 1}
+                    </Heading>
+                  </Card.Header>
+                  <Card.Body>
+                    <Text>This is the content for card {idx + 1}</Text>
+                  </Card.Body>
+                </Card>
+              ))}
+            </Grid>
+          </LayoutContainer>
+        </Stack>
+      </>
     );
   },
 });
@@ -166,15 +124,9 @@ export const SurfaceOnly = meta.story({
       style={{ minHeight: "120vh", background: "#f8fafc", paddingTop: "5rem" }}
     >
       <NavBar {...args} />
-      <div
-        style={{
-          maxWidth: "80rem",
-          marginInline: "auto",
-          paddingInline: "1.5rem",
-        }}
-      >
-        Standard sticky surface navbar over light content.
-      </div>
+      <LayoutContainer size="full">
+        <div>Standard sticky surface navbar over light content.</div>
+      </LayoutContainer>
     </div>
   ),
 });

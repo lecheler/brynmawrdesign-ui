@@ -10122,23 +10122,52 @@ function NavBar({
     ...style,
     ...morphDistance !== void 0 ? { "--morph-distance": `${morphDistance}px` } : {}
   };
-  return /* @__PURE__ */ React21.createElement(
-    "nav",
-    {
-      "aria-label": ariaLabel,
-      "data-variant": variant,
-      className: ["bmd-navbar", className].filter(Boolean).join(" "),
-      style: mergedStyle
-    },
-    /* @__PURE__ */ React21.createElement("div", { className: "bmd-navbar__inner" }, brand && /* @__PURE__ */ React21.createElement("div", { className: "bmd-navbar__brand" }, brand), items.length > 0 && /* @__PURE__ */ React21.createElement("ul", { className: "bmd-navbar__links" }, items.map((item) => /* @__PURE__ */ React21.createElement("li", { key: item.href }, /* @__PURE__ */ React21.createElement(
-      "a",
+  return (
+    //   <nav
+    //     aria-label={ariaLabel}
+    //     data-variant={variant}
+    //     className={["bmd-navbar", className].filter(Boolean).join(" ")}
+    //     style={mergedStyle}
+    //   >
+    //     <div className="bmd-navbar__inner">
+    //       {brand && <div className="bmd-navbar__brand">{brand}</div>}
+    //       {items.length > 0 && (
+    //         <ul className="bmd-navbar__links">
+    //           {items.map((item) => (
+    //             <li key={item.href}>
+    //               <a
+    //                 href={item.href}
+    //                 className="bmd-navbar__link"
+    //                 aria-current={item.active ? "page" : undefined}
+    //               >
+    //                 {item.label}
+    //               </a>
+    //             </li>
+    //           ))}
+    //         </ul>
+    //       )}
+    //       {actions && <div className="bmd-navbar__actions">{actions}</div>}
+    //     </div>
+    //   </nav>
+    // );
+    /* @__PURE__ */ React21.createElement(
+      "nav",
       {
-        href: item.href,
-        className: "bmd-navbar__link",
-        "aria-current": item.active ? "page" : void 0
+        "aria-label": ariaLabel,
+        "data-variant": variant,
+        className: ["bmd-navbar", className].filter(Boolean).join(" "),
+        style: mergedStyle
       },
-      item.label
-    )))), actions && /* @__PURE__ */ React21.createElement("div", { className: "bmd-navbar__actions" }, actions))
+      /* @__PURE__ */ React21.createElement("div", { className: "bmd-navbar__inner" }, /* @__PURE__ */ React21.createElement(LayoutContainer, { size: "full" }, /* @__PURE__ */ React21.createElement(Inline, { justify: "space-between" }, brand && /* @__PURE__ */ React21.createElement("div", { className: "bmd-navbar__brand" }, brand), items.length > 0 && /* @__PURE__ */ React21.createElement("ul", { className: "bmd-navbar__links" }, items.map((item) => /* @__PURE__ */ React21.createElement("li", { key: item.href }, /* @__PURE__ */ React21.createElement(
+        "a",
+        {
+          href: item.href,
+          className: "bmd-navbar__link",
+          "aria-current": item.active ? "page" : void 0
+        },
+        item.label
+      )))), actions && /* @__PURE__ */ React21.createElement("div", { className: "bmd-navbar__actions" }, actions))))
+    )
   );
 }
 
@@ -10458,6 +10487,27 @@ var Sidebar = ({
     )), /* @__PURE__ */ React25.createElement("nav", { className: "bmd-sidebar__body" }, children), footer && /* @__PURE__ */ React25.createElement("div", { className: "bmd-sidebar__footer" }, footer))
   ));
 };
+
+// src/components/Hero/Hero.tsx
+import React26 from "react";
+var Hero = ({
+  title,
+  leadText,
+  backgroundImageURL,
+  viewHeightPercent = 0.7
+}) => {
+  return /* @__PURE__ */ React26.createElement(
+    "div",
+    {
+      className: "bmd-hero",
+      style: {
+        height: viewHeightPercent ? `${viewHeightPercent * 100}dvh` : "60dvh",
+        backgroundImage: `radial-gradient(circle at 50% 20%, #00000000 0%, #000000 60%), url(${backgroundImageURL})`
+      }
+    },
+    /* @__PURE__ */ React26.createElement(LayoutContainer, { size: "full" }, /* @__PURE__ */ React26.createElement(Heading, { level: 1, style: { color: "var(--color-gold)" } }, title))
+  );
+};
 export {
   BarChart,
   Button,
@@ -10470,6 +10520,7 @@ export {
   Disclosure,
   Grid,
   Heading,
+  Hero,
   Icon,
   Inline,
   Input,

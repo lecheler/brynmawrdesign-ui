@@ -2,7 +2,6 @@ import React, { useMemo, useState } from "react";
 import { Stack } from "../Stack/Stack";
 import { Input, InputSize } from "../Input/Input";
 import { CheckboxGroup } from "../CheckboxGroup/CheckboxGroup";
-import { Inline } from "../Inline/Inline";
 import { Text } from "../Text/Text";
 
 export interface MultiFilterOption {
@@ -12,7 +11,7 @@ export interface MultiFilterOption {
   colorToken?: string;
 }
 
-interface MultiFilterProps {
+export interface MultiFilterProps {
   label?: string;
   placeholder?: string;
   options: MultiFilterOption[];

@@ -1,0 +1,8 @@
+.bmd-hero {
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: var(--space-4);
+}
