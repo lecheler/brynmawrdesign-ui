@@ -52,7 +52,7 @@
   --color-purple-500: var(--purple-base);
 
   /* --------- Yellows ---------- */
-  --yellow-base: #f1c40f;
+  --yellow-base: #f7d217;
 
   --color-yellow-50: color-mix(in oklab, var(--yellow-base) 10%, white);
   --color-yellow-100: color-mix(in oklab, var(--yellow-base) 20%, white);
@@ -84,4 +84,12 @@
     var(--color-gray-900) 90%,
     transparent
   );
+
+  /* ---------- Experimenting with a different palette ---------- */
+  /* Sunset Bliss: https://coolors.co/palette/50514f-f25f5c-ffe066-247ba0-70c1b3 */
+  --color-charcoal: #50514f;
+  --color-coral: #f25f5c;
+  --color-gold: #ffe066;
+  --color-cerulean: #247ba0;
+  --color-teal: #70c1b3;
 }

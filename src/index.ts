@@ -28,3 +28,4 @@ export * from "./components/Pie/Pie";
 export * from "./components/Bar/BarChart";
 export * from './components/Disclosure';
 export * from './components/Sidebar';
+export * from './components/Hero';

@@ -2,6 +2,8 @@
 import * as React from "react";
 import type { CSSProperties, ReactNode } from "react";
 import "./NavBar.css";
+import { LayoutContainer } from "../LayoutContainer/LayoutContainer";
+import { Inline } from "../Inline/Inline";
 
 export type NavBarVariant = "surface" | "hero" | "scroll-morph";
 
@@ -45,6 +47,35 @@ export function NavBar({
   };
 
   return (
+    //   <nav
+    //     aria-label={ariaLabel}
+    //     data-variant={variant}
+    //     className={["bmd-navbar", className].filter(Boolean).join(" ")}
+    //     style={mergedStyle}
+    //   >
+    //     <div className="bmd-navbar__inner">
+    //       {brand && <div className="bmd-navbar__brand">{brand}</div>}
+
+    //       {items.length > 0 && (
+    //         <ul className="bmd-navbar__links">
+    //           {items.map((item) => (
+    //             <li key={item.href}>
+    //               <a
+    //                 href={item.href}
+    //                 className="bmd-navbar__link"
+    //                 aria-current={item.active ? "page" : undefined}
+    //               >
+    //                 {item.label}
+    //               </a>
+    //             </li>
+    //           ))}
+    //         </ul>
+    //       )}
+
+    //       {actions && <div className="bmd-navbar__actions">{actions}</div>}
+    //     </div>
+    //   </nav>
+    // );
     <nav
       aria-label={ariaLabel}
       data-variant={variant}
@@ -52,25 +83,29 @@ export function NavBar({
       style={mergedStyle}
     >
       <div className="bmd-navbar__inner">
-        {brand && <div className="bmd-navbar__brand">{brand}</div>}
+        <LayoutContainer size="full">
+          <Inline justify="space-between">
+            {brand && <div className="bmd-navbar__brand">{brand}</div>}
 
-        {items.length > 0 && (
-          <ul className="bmd-navbar__links">
-            {items.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  className="bmd-navbar__link"
-                  aria-current={item.active ? "page" : undefined}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
+            {items.length > 0 && (
+              <ul className="bmd-navbar__links">
+                {items.map((item) => (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      className="bmd-navbar__link"
+                      aria-current={item.active ? "page" : undefined}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
 
-        {actions && <div className="bmd-navbar__actions">{actions}</div>}
+            {actions && <div className="bmd-navbar__actions">{actions}</div>}
+          </Inline>
+        </LayoutContainer>
       </div>
     </nav>
   );
