@@ -1,8 +1,38 @@
+@property --hero-scroll-outer {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #000000e6;
+}
+
+@property --hero-scroll-inner {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #00000000;
+}
+
 .bmd-hero {
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center center;
   display: flex;
   align-items: flex-end;
-  padding-bottom: var(--space-4);
+  padding-bottom: var(--space-5);
+}
+
+@supports (animation-timeline: scroll()) {
+  .bmd-hero {
+    animation: bmd-hero-scroll linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes bmd-hero-scroll {
+  from {
+    --hero-scroll-outer: #000000e6;
+    --hero-scroll-inner: #00000000;
+  }
+  to {
+    --hero-scroll-outer: #000000;
+    --hero-scroll-inner: #000000;
+  }
 }

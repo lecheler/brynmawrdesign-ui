@@ -15,24 +15,30 @@ export const Hero: React.FC<HeroProps> = ({
   title,
   leadText,
   backgroundImageURL,
-  viewHeightPercent = 0.7,
+  viewHeightPercent = 0.6,
 }) => {
   return (
     <div
       className="bmd-hero"
       style={{
-        height: viewHeightPercent ? `${viewHeightPercent * 100}dvh` : "60dvh",
-
-        backgroundImage: `radial-gradient(circle at 50% 20%, #00000000 0%, #000000 60%), url(${backgroundImageURL})`,
+        height: `${viewHeightPercent * 100}dvh`,
+        animationRange: `0px ${viewHeightPercent * 0.75 * 100}dvh`,
+        backgroundImage: `radial-gradient(
+      circle at 50% 0%,
+      var(--hero-scroll-inner) 0%,
+      var(--hero-scroll-outer) 70%
+    ),
+    url(${backgroundImageURL})
+    `,
       }}
     >
       <LayoutContainer size="full">
         <Heading level={1} style={{ color: "var(--color-gold)" }}>
           {title}
         </Heading>
-        {/* <Text variant="lead" style={{ color: "var(--color-text-inverse)" }}>
+        <Text variant="lead" style={{ color: "var(--color-text-inverse)" }}>
           {leadText}
-        </Text> */}
+        </Text>
       </LayoutContainer>
     </div>
   );
