@@ -10153,62 +10153,28 @@ function NavBar({
   brand,
   items = [],
   actions,
-  variant = "surface",
-  morphDistance,
+  variant = "light",
+  morphDistancePercent = 0.6,
   className,
-  style,
   "aria-label": ariaLabel = "Primary"
 }) {
-  const mergedStyle = {
-    ...style,
-    ...morphDistance !== void 0 ? { "--morph-distance": `${morphDistance}px` } : {}
-  };
-  return (
-    //   <nav
-    //     aria-label={ariaLabel}
-    //     data-variant={variant}
-    //     className={["bmd-navbar", className].filter(Boolean).join(" ")}
-    //     style={mergedStyle}
-    //   >
-    //     <div className="bmd-navbar__inner">
-    //       {brand && <div className="bmd-navbar__brand">{brand}</div>}
-    //       {items.length > 0 && (
-    //         <ul className="bmd-navbar__links">
-    //           {items.map((item) => (
-    //             <li key={item.href}>
-    //               <a
-    //                 href={item.href}
-    //                 className="bmd-navbar__link"
-    //                 aria-current={item.active ? "page" : undefined}
-    //               >
-    //                 {item.label}
-    //               </a>
-    //             </li>
-    //           ))}
-    //         </ul>
-    //       )}
-    //       {actions && <div className="bmd-navbar__actions">{actions}</div>}
-    //     </div>
-    //   </nav>
-    // );
-    /* @__PURE__ */ React21.createElement(
-      "nav",
+  return /* @__PURE__ */ React21.createElement(
+    "nav",
+    {
+      "aria-label": ariaLabel,
+      "data-variant": variant,
+      className: ["bmd-navbar", className].filter(Boolean).join(" "),
+      style: { animationRange: `0px ${morphDistancePercent * 100}dvh` }
+    },
+    /* @__PURE__ */ React21.createElement("div", { className: "bmd-navbar__inner" }, /* @__PURE__ */ React21.createElement(LayoutContainer, { size: "full" }, /* @__PURE__ */ React21.createElement(Inline, { justify: "space-between" }, brand && /* @__PURE__ */ React21.createElement("div", { className: "bmd-navbar__brand" }, brand), items.length > 0 && /* @__PURE__ */ React21.createElement("ul", { className: "bmd-navbar__links" }, items.map((item) => /* @__PURE__ */ React21.createElement("li", { key: item.href }, /* @__PURE__ */ React21.createElement(
+      "a",
       {
-        "aria-label": ariaLabel,
-        "data-variant": variant,
-        className: ["bmd-navbar", className].filter(Boolean).join(" "),
-        style: mergedStyle
+        href: item.href,
+        className: "bmd-navbar__link",
+        "aria-current": item.active ? "page" : void 0
       },
-      /* @__PURE__ */ React21.createElement("div", { className: "bmd-navbar__inner" }, /* @__PURE__ */ React21.createElement(LayoutContainer, { size: "full" }, /* @__PURE__ */ React21.createElement(Inline, { justify: "space-between" }, brand && /* @__PURE__ */ React21.createElement("div", { className: "bmd-navbar__brand" }, brand), items.length > 0 && /* @__PURE__ */ React21.createElement("ul", { className: "bmd-navbar__links" }, items.map((item) => /* @__PURE__ */ React21.createElement("li", { key: item.href }, /* @__PURE__ */ React21.createElement(
-        "a",
-        {
-          href: item.href,
-          className: "bmd-navbar__link",
-          "aria-current": item.active ? "page" : void 0
-        },
-        item.label
-      )))), actions && /* @__PURE__ */ React21.createElement("div", { className: "bmd-navbar__actions" }, actions))))
-    )
+      item.label
+    )))), actions && /* @__PURE__ */ React21.createElement("div", { className: "bmd-navbar__actions" }, actions))))
   );
 }
 
@@ -10535,18 +10501,25 @@ var Hero = ({
   title,
   leadText,
   backgroundImageURL,
-  viewHeightPercent = 0.7
+  viewHeightPercent = 0.6
 }) => {
   return /* @__PURE__ */ import_react42.default.createElement(
     "div",
     {
       className: "bmd-hero",
       style: {
-        height: viewHeightPercent ? `${viewHeightPercent * 100}dvh` : "60dvh",
-        backgroundImage: `radial-gradient(circle at 50% 20%, #00000000 0%, #000000 60%), url(${backgroundImageURL})`
+        height: `${viewHeightPercent * 100}dvh`,
+        animationRange: `0px ${viewHeightPercent * 0.75 * 100}dvh`,
+        backgroundImage: `radial-gradient(
+      circle at 50% 0%,
+      var(--hero-scroll-inner) 0%,
+      var(--hero-scroll-outer) 70%
+    ),
+    url(${backgroundImageURL})
+    `
       }
     },
-    /* @__PURE__ */ import_react42.default.createElement(LayoutContainer, { size: "full" }, /* @__PURE__ */ import_react42.default.createElement(Heading, { level: 1, style: { color: "var(--color-gold)" } }, title))
+    /* @__PURE__ */ import_react42.default.createElement(LayoutContainer, { size: "full" }, /* @__PURE__ */ import_react42.default.createElement(Heading, { level: 1, style: { color: "var(--color-gold)" } }, title), /* @__PURE__ */ import_react42.default.createElement(Text, { variant: "lead", style: { color: "var(--color-text-inverse)" } }, leadText))
   );
 };
 // Annotate the CommonJS export names for ESM import in node:

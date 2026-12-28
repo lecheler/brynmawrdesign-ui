@@ -1,5 +1,5 @@
 import * as React from 'react';
-import React__default, { JSX, ReactNode, CSSProperties } from 'react';
+import React__default, { JSX, ReactNode } from 'react';
 import * as _tanstack_react_table from '@tanstack/react-table';
 import { ColumnDef } from '@tanstack/react-table';
 
@@ -254,7 +254,7 @@ interface CheckboxGroupProps {
 }
 declare const CheckboxGroup: ({ options, value, onChange, name, size, dismissible, ...props }: CheckboxGroupProps) => React__default.JSX.Element;
 
-type NavBarVariant = "surface" | "hero" | "scroll-morph";
+type NavBarVariant = "dark" | "light" | "scroll-morph";
 interface NavBarItem {
     label: string;
     href: string;
@@ -269,13 +269,12 @@ interface NavBarProps {
     actions?: ReactNode;
     /** Visual mode: static surface, static dark hero, or continuous scroll transition */
     variant?: NavBarVariant;
-    /** Scroll distance in px over which `scroll-morph` completes */
-    morphDistance?: number;
+    /** Scroll distance in dvh percent over which `scroll-morph` completes */
+    morphDistancePercent?: number;
     className?: string;
-    style?: CSSProperties;
     "aria-label"?: string;
 }
-declare function NavBar({ brand, items, actions, variant, morphDistance, className, style, "aria-label": ariaLabel, }: NavBarProps): React.JSX.Element;
+declare function NavBar({ brand, items, actions, variant, morphDistancePercent, className, "aria-label": ariaLabel, }: NavBarProps): React.JSX.Element;
 
 interface PieData {
     id: number;
