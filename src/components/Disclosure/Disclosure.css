@@ -39,13 +39,12 @@
 }
 
 .bmd-disclosure__chevron {
-  flex-shrink: 0;
-  transition: transform 180ms ease;
+  display: inline-flex;
+  transform: rotate(0deg);
+  transition: transform var(--duration-spring-snappy) var(--ease-spring-snappy);
 }
 
-.bmd-disclosure[data-open="true"]
-  > .bmd-disclosure__trigger
-  .bmd-disclosure__chevron {
+.bmd-disclosure[data-open="true"] .bmd-disclosure__chevron {
   transform: rotate(90deg);
 }
 
@@ -63,15 +62,23 @@
   white-space: nowrap;
 }
 
-/* Smooth height transition via CSS Grid */
+/* Smooth height animation without JS height measurements */
 .bmd-disclosure__panel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 200ms ease;
+  opacity: 0;
+  transition:
+    grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease;
 }
 
-.bmd-disclosure[data-open="true"] > .bmd-disclosure__panel {
+.bmd-disclosure[data-open="true"] .bmd-disclosure__panel {
   grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.bmd-disclosure__panel-inner {
+  overflow: hidden;
 }
 
 .bmd-disclosure__content {

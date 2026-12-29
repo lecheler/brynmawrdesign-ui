@@ -10283,7 +10283,7 @@ var BarChart = ({ height = 500, ...props }) => {
     -Infinity
   );
   const A = 0.5;
-  const AD = A / 10;
+  const AD = A / 25;
   const transition = {
     duration: A,
     type: "spring",

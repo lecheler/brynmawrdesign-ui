@@ -21,6 +21,7 @@ other internal projects.
 - Storybook for component docs and playgrounds
 - Jest for unit tests
 - ESLint for linting
+- Backend/Hosting on Railway
 
 ## Getting started
 

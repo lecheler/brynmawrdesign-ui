@@ -25,6 +25,7 @@
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
+    "preview-storybook": "npx serve storybook-static -l 6006",
     "gen:component": "node scripts/create-component.mjs"
   },
   "dependencies": {

@@ -9,10 +9,16 @@
   font: var(--button-font);
   gap: var(--button-gap-md);
 
+  transition: transform var(--duration-spring-snappy) var(--ease-spring-snappy);
+
   &:disabled {
     background-color: var(--input-disabled-bg);
     color: var(--input-disabled-text);
     cursor: not-allowed;
+  }
+
+  &:active {
+    transform: scale(0.95);
   }
 }
 
@@ -109,6 +115,19 @@
   --button-tone: var(--tone-warning);
   --button-tone-hover: var(--tone-warning-hover);
   --button-tone-contrast: var(--tone-warning-contrast);
+}
+
+/* Always provide a smooth fallback for older browsers or reduced-motion users */
+@supports not (transition-timing-function: linear(0, 1)) {
+  .bmd-button {
+    transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bmd-button {
+    transition: none;
+  }
 }
 
 /* ==========================================================================

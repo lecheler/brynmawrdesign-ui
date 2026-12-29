@@ -56,7 +56,7 @@ export const BarChart = ({ height = 500, ...props }: BarChartProps) => {
     );
 
   const A = 0.5;
-  const AD = A / 10;
+  const AD = A / 25;
   const transition: any = {
     duration: A,
     type: "spring",

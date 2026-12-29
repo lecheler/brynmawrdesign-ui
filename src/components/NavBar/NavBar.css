@@ -1,13 +1,13 @@
 @property --nav-fg {
   syntax: "<color>";
   inherits: true;
-  initial-value: #111111;
+  initial-value: rgba(0, 0, 0, 0.84);
 }
 
 @property --nav-bg {
   syntax: "<color>";
   inherits: true;
-  initial-value: rgba(255, 255, 255, 0.84);
+  initial-value: rgba(255, 255, 255, 0.94);
 }
 
 @property --nav-border {
@@ -28,6 +28,7 @@
   top: 0;
   inset-inline: 0;
   z-index: var(--z-index-sticky, 10);
+  box-shadow: var(--shadow-md);
   height: 4rem;
 }
 
@@ -52,13 +53,13 @@
 /* Static dark hero state (useful if scroll-timeline isn't supported or disabled) */
 .bmd-navbar[data-variant="dark"] {
   --nav-fg: var(--color-text-inverse);
-  --nav-bg: color-mix(in oklab, var(--color-charcoal) 84%, transparent);
+  --nav-bg: color-mix(in oklab, rgba(0, 0, 0, 0.84), transparent);
   --nav-border: transparent;
 }
 
 .bmd-navbar[data-variant="scroll-morph"] {
   --nav-fg: var(--color-text-inverse);
-  --nav-bg: color-mix(in oklab, var(--color-charcoal) 84%, transparent);
+  --nav-bg: color-mix(in oklab, rgba(0, 0, 0, 0.84), transparent);
   --nav-border: transparent;
 }
 
@@ -73,7 +74,7 @@
 @keyframes bmd-nav-dark-to-light {
   0% {
     --nav-fg: var(--color-text-inverse);
-    --nav-bg: color-mix(in oklab, var(--color-charcoal) 84%, transparent);
+    --nav-bg: color-mix(in oklab, rgba(0, 0, 0, 0.84), transparent);
     --nav-border: transparent;
   }
   /* Background becomes mostly light while text is still bright, OR keep bg dark until text flips */
@@ -81,7 +82,7 @@
     --nav-fg: var(--color-text-inverse);
     --nav-bg: color-mix(
       in oklab,
-      var(--color-charcoal) 85%,
+      rgba(0, 0, 0, 0.94),
       var(--color-surface, #ffffff)
     );
   }
@@ -90,7 +91,7 @@
     --nav-fg: var(--color-text-main);
     --nav-bg: color-mix(
       in oklab,
-      var(--color-surface, #ffffff) 84%,
+      var(--color-surface, #ffffff) 94%,
       transparent
     );
   }
@@ -98,7 +99,7 @@
     --nav-fg: var(--color-text-main);
     --nav-bg: color-mix(
       in oklab,
-      var(--color-surface, #ffffff) 84%,
+      var(--color-surface, #ffffff) 100%,
       transparent
     );
     --nav-border: var(--color-border-subtle);

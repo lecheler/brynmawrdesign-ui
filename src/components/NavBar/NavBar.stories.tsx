@@ -47,7 +47,6 @@ export const Light = meta.story({
     <>
       <NavBar {...args} />
       <Stack gap={8}>
-        <MockHero />
         <MockSite />
       </Stack>
     </>
@@ -112,6 +111,7 @@ const MockSite = () => {
 const MockHero = () => {
   return (
     <Hero
+      viewHeightPercent={0.8}
       title="About the Team"
       leadText="We are a team of experienced designers and digital creatives who love making your ideas come to life."
       backgroundImageURL="https://bryn-mawr-design--assets.s3.us-east-1.amazonaws.com/media/luke-ms.jpeg"
