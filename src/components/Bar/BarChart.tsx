@@ -111,7 +111,7 @@ export const BarChart = ({ height = 500, ...props }: BarChartProps) => {
                         }}
                         initial={{
                           height: 0,
-                          opacity: 0,
+                          opacity: 0.5,
                           backgroundColor: "var(--color-surface-strong)",
                         }}
                         animate={{

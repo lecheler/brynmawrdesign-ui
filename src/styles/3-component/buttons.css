@@ -1,10 +1,10 @@
 :root {
   /* Fonts */
-  --button-font-sm: var(--font-weight-medium) var(--font-size-1)/1.2
+  --button-font-sm: var(--font-weight-regular) var(--font-size-1)/1.2
     var(--font-family-sans); /* 14px Text */
-  --button-font-md: var(--font-weight-medium) var(--font-size-3)/1.2
+  --button-font-md: var(--font-weight-regular) var(--font-size-3)/1.2
     var(--font-family-sans); /* 16px Text */
-  --button-font-lg: var(--font-weight-bold) var(--font-size-4)/1.2
+  --button-font-lg: var(--font-weight-regular) var(--font-size-4)/1.2
     var(--font-family-sans); /* 16px Text */
 
   /* Gap & Padding */

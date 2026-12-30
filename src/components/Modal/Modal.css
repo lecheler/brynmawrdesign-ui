@@ -9,7 +9,7 @@
   align-items: center;
 
   background-color: var(--color-surface-overlay);
-  z-index: var(--z-index-modal);
+  z-index: var(--z-index-modal, 40);
 }
 
 .bmd-modal__container {

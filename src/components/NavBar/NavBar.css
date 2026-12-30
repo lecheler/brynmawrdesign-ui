@@ -27,7 +27,7 @@
   position: fixed;
   top: 0;
   inset-inline: 0;
-  z-index: var(--z-index-sticky, 10);
+  z-index: var(--z-index-overlay, 20);
   box-shadow: var(--shadow-md);
   height: 4rem;
 }

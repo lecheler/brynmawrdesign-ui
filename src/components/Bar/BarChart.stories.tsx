@@ -33,10 +33,7 @@ const InteractiveTemplate: React.FC<any> = (args) => {
       colorToken: getBandTheme(band.slug).colorVar,
     };
   });
-  const [selectedBands, setSelectedBands] = useState([
-    "nato-coles",
-    "right-here",
-  ]);
+  const [selectedBands, setSelectedBands] = useState([]);
   const filteredShows = useMemo(() => {
     return rawShows.filter((show) => {
       const matchesBand = selectedBands.some(

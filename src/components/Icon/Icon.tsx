@@ -11,6 +11,7 @@ import {
   ChevronsRight,
   Download,
   Exclamation,
+  Filter,
   Map,
   Pen,
   Plus,
@@ -34,6 +35,7 @@ export type IconName =
   | "chevronsRight"
   | "chevronsLeft"
   | "download"
+  | "filter"
   | "map"
   | "pen"
   | "plus"
@@ -44,7 +46,7 @@ export type IconName =
   | "trash"
   | "x";
 
-const ICONS: Record<IconName, string> = {
+export const ICONS: Record<IconName, string> = {
   arrowUp: ArrowUp,
   arrowDown: ArrowDown,
   calendar: Calendar,
@@ -55,6 +57,7 @@ const ICONS: Record<IconName, string> = {
   chevronsLeft: ChevronsLeft,
   check: Check,
   download: Download,
+  filter: Filter,
   map: Map,
   pen: Pen,
   plus: Plus,

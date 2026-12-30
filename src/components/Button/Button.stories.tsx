@@ -4,6 +4,8 @@ import preview from "../../../.storybook/preview";
 import { Button, type ButtonShape, type ButtonSize } from "./Button";
 import { Inline } from "../Inline/Inline";
 import { Stack } from "../Stack/Stack";
+import { Grid } from "../Grid/Grid";
+import { IconName, ICONS } from "../Icon/Icon";
 
 const TONES = ["primary", "danger", "success", "warning", "neutral"];
 const SIZES = ["sm", "md", "lg"];
@@ -17,6 +19,7 @@ const ICON_NAMES = [
   "chevronsRight",
   "chevronsLeft",
   "download",
+  "filter",
   "map",
   "search",
   "star",
@@ -81,52 +84,22 @@ export const WithIcon = meta.story({
   },
   render: (args) => {
     return (
-      <Inline gap={2} align="center">
-        <Button
-          key={"download"}
-          label={"Download"}
-          tone={"neutral"}
-          variant={args.variant}
-          size={args.size}
-          shape={args.shape}
-          disabled={args.disabled}
-          icon={{ name: "download" }}
-        />
-        <Button
-          key={"star"}
-          tone={"primary"}
-          variant={args.variant}
-          size={args.size}
-          shape={args.shape}
-          disabled={args.disabled}
-          icon={{ name: "star" }}
-          aria-label="Add this to your favorites"
-        />
-        <Button
-          key={"search"}
-          tone={"neutral"}
-          variant={args.variant}
-          size={args.size}
-          shape={args.shape}
-          disabled={args.disabled}
-          icon={{ name: "search" }}
-          iconPosition="left"
-        >
-          Search
-        </Button>
-        <Button
-          key={"warning"}
-          tone={"warning"}
-          variant={args.variant}
-          size={args.size}
-          shape={args.shape}
-          disabled={args.disabled}
-          icon={{ name: "warning" }}
-          iconPosition="right"
-        >
-          Warning
-        </Button>
-      </Inline>
+      <Grid gap={2} columns={3}>
+        {ICON_NAMES.map((icon, i) => {
+          return (
+            <Button
+              key={i}
+              label={icon}
+              tone={"neutral"}
+              variant={args.variant}
+              size={args.size}
+              shape={args.shape}
+              disabled={args.disabled}
+              icon={{ name: icon as IconName }}
+            />
+          );
+        })}
+      </Grid>
     );
   },
 });
