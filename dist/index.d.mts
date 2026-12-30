@@ -1,6 +1,6 @@
 import * as React from 'react';
 import React__default, { JSX, ReactNode } from 'react';
-import * as _tanstack_react_table from '@tanstack/react-table';
+import * as _tanstack_table_core from '@tanstack/table-core';
 import { ColumnDef } from '@tanstack/react-table';
 
 type IconName = "arrowUp" | "arrowDown" | "calendar" | "chart" | "check" | "chevronRight" | "chevronLeft" | "chevronsRight" | "chevronsLeft" | "download" | "filter" | "map" | "pen" | "plus" | "search" | "star" | "warning" | "table" | "trash" | "x";
@@ -113,26 +113,26 @@ interface TableProps<T = any> {
     showFilters?: boolean;
 }
 declare const features: {
-    rowSortingFeature: _tanstack_react_table.TableFeature;
-    columnFacetingFeature: _tanstack_react_table.TableFeature;
-    columnFilteringFeature: _tanstack_react_table.TableFeature;
-    rowPaginationFeature: _tanstack_react_table.TableFeature;
-    sortedRowModel: (table: _tanstack_react_table.Table<any, any>) => () => _tanstack_react_table.RowModel<any, any>;
-    paginatedRowModel: (table: _tanstack_react_table.Table<any, any>) => () => _tanstack_react_table.RowModel<any, any>;
-    filteredRowModel: (table: _tanstack_react_table.Table<any, any>) => () => _tanstack_react_table.RowModel<any, any>;
+    rowSortingFeature: _tanstack_table_core.TableFeature;
+    columnFacetingFeature: _tanstack_table_core.TableFeature;
+    columnFilteringFeature: _tanstack_table_core.TableFeature;
+    rowPaginationFeature: _tanstack_table_core.TableFeature;
+    sortedRowModel: (table: _tanstack_table_core.Table<any, any>) => () => _tanstack_table_core.RowModel<any, any>;
+    paginatedRowModel: (table: _tanstack_table_core.Table<any, any>) => () => _tanstack_table_core.RowModel<any, any>;
+    filteredRowModel: (table: _tanstack_table_core.Table<any, any>) => () => _tanstack_table_core.RowModel<any, any>;
     sortFns: {
-        alphanumeric: _tanstack_react_table.CreatedSortFn<any, any>;
-        text: _tanstack_react_table.CreatedSortFn<any, any>;
-        datetime: _tanstack_react_table.CreatedSortFn<any, any>;
+        alphanumeric: _tanstack_table_core.CreatedSortFn<any, any>;
+        text: _tanstack_table_core.CreatedSortFn<any, any>;
+        datetime: _tanstack_table_core.CreatedSortFn<any, any>;
     };
-    facetedRowModel: (table: _tanstack_react_table.Table<any, any>, columnId: string) => () => _tanstack_react_table.RowModel<any, any>;
-    facetedMinMaxValues: (table: _tanstack_react_table.Table<_tanstack_react_table.TableFeatures, any>, columnId: string) => () => undefined | [number, number];
-    facetedUniqueValues: (table: _tanstack_react_table.Table<_tanstack_react_table.TableFeatures, any>, columnId: string) => () => Map<any, number>;
+    facetedRowModel: (table: _tanstack_table_core.Table<any, any>, columnId: string) => () => _tanstack_table_core.RowModel<any, any>;
+    facetedMinMaxValues: (table: _tanstack_table_core.Table<_tanstack_table_core.TableFeatures, any>, columnId: string) => () => undefined | [number, number];
+    facetedUniqueValues: (table: _tanstack_table_core.Table<_tanstack_table_core.TableFeatures, any>, columnId: string) => () => Map<any, number>;
     filterFns: {
-        includesString: _tanstack_react_table.CreatedFilterFn<any, any>;
-        inNumberRange: _tanstack_react_table.CreatedFilterFn<any, any>;
-        inDateRange: _tanstack_react_table.CreatedFilterFn<any, any>;
-        equalsString: _tanstack_react_table.CreatedFilterFn<any, any>;
+        includesString: _tanstack_table_core.CreatedFilterFn<any, any>;
+        inNumberRange: _tanstack_table_core.CreatedFilterFn<any, any>;
+        inDateRange: _tanstack_table_core.CreatedFilterFn<any, any>;
+        equalsString: _tanstack_table_core.CreatedFilterFn<any, any>;
     };
     columnMeta: TableColumnMeta;
 };

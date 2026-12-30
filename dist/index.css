@@ -7,6 +7,52 @@
 
 /* src/styles/1-core/colors.palette.css */
 :root {
+  --gray-base: #cbcbca;
+  --color-gray-50: color-mix(in oklab, var(--gray-base) 5%, white);
+  --color-gray-100: color-mix(in oklab, var(--gray-base) 15%, white);
+  --color-gray-200: color-mix(in oklab, var(--gray-base) 30%, white);
+  --color-gray-300: color-mix(in oklab, var(--gray-base) 45%, white);
+  --color-gray-400: color-mix(in oklab, var(--gray-base) 60%, white);
+  --color-gray-500: var(--gray-base);
+  --color-gray-600: color-mix(in oklab, var(--gray-base) 90%, black);
+  --color-gray-700: color-mix(in oklab, var(--gray-base) 75%, black);
+  --color-gray-800: color-mix(in oklab, var(--gray-base) 60%, black);
+  --color-gray-900: color-mix(in oklab, var(--gray-base) 50%, black);
+  --color-gray-900-trans-10: color-mix( in oklab, var(--color-gray-900) 90%, transparent );
+  --color-gray-900-trans-50: color-mix( in oklab, var(--color-gray-900) 50%, transparent );
+  --red-base: #e74c3c;
+  --color-red-50: color-mix(in oklab, var(--red-base) 10%, white);
+  --color-red-100: color-mix(in oklab, var(--red-base) 30%, white);
+  --color-red-200: color-mix(in oklab, var(--red-base) 50%, white);
+  --color-red-300: color-mix(in oklab, var(--red-base) 65%, white);
+  --color-red-400: color-mix(in oklab, var(--red-base) 80%, white);
+  --color-red-500: var(--red-base);
+  --color-red-600: color-mix(in oklab, var(--red-base) 90%, black);
+  --color-red-700: color-mix(in oklab, var(--red-base) 75%, black);
+  --color-red-800: color-mix(in oklab, var(--red-base) 65%, black);
+  --color-red-900: color-mix(in oklab, var(--red-base) 55%, black);
+  --orange-base: #f39c12;
+  --color-orange-50: color-mix(in oklab, var(--orange-base) 10%, white);
+  --color-orange-100: color-mix(in oklab, var(--orange-base) 30%, white);
+  --color-orange-200: color-mix(in oklab, var(--orange-base) 50%, white);
+  --color-orange-300: color-mix(in oklab, var(--orange-base) 65%, white);
+  --color-orange-400: color-mix(in oklab, var(--orange-base) 80%, white);
+  --color-orange-500: var(--orange-base);
+  --color-orange-600: color-mix(in oklab, var(--orange-base) 95%, black);
+  --color-orange-700: color-mix(in oklab, var(--orange-base) 80%, black);
+  --color-orange-800: color-mix(in oklab, var(--orange-base) 70%, black);
+  --color-orange-900: color-mix(in oklab, var(--orange-base) 60%, black);
+  --yellow-base: #ffe066;
+  --color-yellow-50: color-mix(in oklab, var(--yellow-base) 10%, white);
+  --color-yellow-100: color-mix(in oklab, var(--yellow-base) 30%, white);
+  --color-yellow-200: color-mix(in oklab, var(--yellow-base) 50%, white);
+  --color-yellow-300: color-mix(in oklab, var(--yellow-base) 70%, white);
+  --color-yellow-400: color-mix(in oklab, var(--yellow-base) 90%, white);
+  --color-yellow-500: var(--yellow-base);
+  --color-yellow-600: color-mix(in oklab, var(--yellow-base) 90%, black);
+  --color-yellow-700: color-mix(in oklab, var(--yellow-base) 80%, black);
+  --color-yellow-800: color-mix(in oklab, var(--yellow-base) 70%, black);
+  --color-yellow-900: color-mix(in oklab, var(--yellow-base) 60%, black);
   --green-base: #2ecc71;
   --color-green-50: color-mix(in oklab, var(--green-base) 10%, white);
   --color-green-100: color-mix(in oklab, var(--green-base) 20%, white);
@@ -14,65 +60,32 @@
   --color-green-300: color-mix(in oklab, var(--green-base) 60%, white);
   --color-green-400: color-mix(in oklab, var(--green-base) 80%, white);
   --color-green-500: var(--green-base);
-  --color-green-600: color-mix(in oklab, var(--green-base) 80%, black);
-  --color-green-700: color-mix(in oklab, var(--green-base) 60%, black);
-  --color-green-800: color-mix(in oklab, var(--green-base) 40%, black);
-  --color-green-900: color-mix(in oklab, var(--green-base) 20%, black);
-  --blue-base: #3498db;
+  --color-green-600: color-mix(in oklab, var(--green-base) 90%, black);
+  --color-green-700: color-mix(in oklab, var(--green-base) 80%, black);
+  --color-green-800: color-mix(in oklab, var(--green-base) 70%, black);
+  --color-green-900: color-mix(in oklab, var(--green-base) 60%, black);
+  --blue-base: #247ba0;
   --color-blue-50: color-mix(in oklab, var(--blue-base) 10%, white);
   --color-blue-100: color-mix(in oklab, var(--blue-base) 20%, white);
   --color-blue-200: color-mix(in oklab, var(--blue-base) 40%, white);
   --color-blue-300: color-mix(in oklab, var(--blue-base) 60%, white);
   --color-blue-400: color-mix(in oklab, var(--blue-base) 80%, white);
   --color-blue-500: var(--blue-base);
-  --color-blue-600: color-mix(in oklab, var(--blue-base) 80%, black);
-  --color-blue-700: color-mix(in oklab, var(--blue-base) 60%, black);
-  --color-blue-800: color-mix(in oklab, var(--blue-base) 40%, black);
-  --color-blue-900: color-mix(in oklab, var(--blue-base) 20%, black);
-  --red-base: #e74c3c;
-  --color-red-50: color-mix(in oklab, var(--red-base) 10%, white);
-  --color-red-100: color-mix(in oklab, var(--red-base) 20%, white);
-  --color-red-200: color-mix(in oklab, var(--red-base) 40%, white);
-  --color-red-300: color-mix(in oklab, var(--red-base) 60%, white);
-  --color-red-400: color-mix(in oklab, var(--red-base) 10%, white);
-  --color-red-500: var(--red-base);
-  --color-red-600: color-mix(in oklab, var(--red-base) 80%, black);
-  --color-red-700: color-mix(in oklab, var(--red-base) 60%, black);
-  --color-red-800: color-mix(in oklab, var(--red-base) 40%, black);
-  --color-red-900: color-mix(in oklab, var(--red-base) 20%, black);
-  --orange-base: #f39c12;
-  --color-orange-500: var(--orange-base);
+  --color-blue-600: color-mix(in oklab, var(--blue-base) 90%, black);
+  --color-blue-700: color-mix(in oklab, var(--blue-base) 80%, black);
+  --color-blue-800: color-mix(in oklab, var(--blue-base) 70%, black);
+  --color-blue-900: color-mix(in oklab, var(--blue-base) 60%, black);
   --purple-base: #9b59b6;
+  --color-purple-50: color-mix(in oklab, var(--purple-base) 10%, white);
+  --color-purple-100: color-mix(in oklab, var(--purple-base) 20%, white);
+  --color-purple-200: color-mix(in oklab, var(--purple-base) 40%, white);
+  --color-purple-300: color-mix(in oklab, var(--purple-base) 60%, white);
+  --color-purple-400: color-mix(in oklab, var(--purple-base) 80%, white);
   --color-purple-500: var(--purple-base);
-  --yellow-base: #f7d217;
-  --color-yellow-50: color-mix(in oklab, var(--yellow-base) 10%, white);
-  --color-yellow-100: color-mix(in oklab, var(--yellow-base) 20%, white);
-  --color-yellow-200: color-mix(in oklab, var(--yellow-base) 40%, white);
-  --color-yellow-300: color-mix(in oklab, var(--yellow-base) 60%, white);
-  --color-yellow-400: color-mix(in oklab, var(--yellow-base) 80%, white);
-  --color-yellow-500: var(--yellow-base);
-  --color-yellow-600: color-mix(in oklab, var(--yellow-base) 80%, black);
-  --color-yellow-700: color-mix(in oklab, var(--yellow-base) 60%, black);
-  --color-yellow-800: color-mix(in oklab, var(--yellow-base) 40%, black);
-  --color-yellow-900: color-mix(in oklab, var(--yellow-base) 20%, black);
-  --gray-base: #bdc3c7;
-  --color-gray-50: color-mix(in oklab, var(--gray-base) 10%, white);
-  --color-gray-100: color-mix(in oklab, var(--gray-base) 20%, white);
-  --color-gray-200: color-mix(in oklab, var(--gray-base) 40%, white);
-  --color-gray-300: color-mix(in oklab, var(--gray-base) 60%, white);
-  --color-gray-400: color-mix(in oklab, var(--gray-base) 80%, white);
-  --color-gray-500: var(--gray-base);
-  --color-gray-600: color-mix(in oklab, var(--gray-base) 80%, black);
-  --color-gray-700: color-mix(in oklab, var(--gray-base) 60%, black);
-  --color-gray-800: color-mix(in oklab, var(--gray-base) 40%, black);
-  --color-gray-900: color-mix(in oklab, var(--gray-base) 20%, black);
-  --color-gray-900-trans-10: color-mix( in oklab, var(--color-gray-900) 90%, transparent );
-  --color-gray-900-trans-50: color-mix( in oklab, var(--color-gray-900) 50%, transparent );
-  --color-charcoal: #50514f;
-  --color-coral: #f25f5c;
-  --color-gold: #ffe066;
-  --color-cerulean: #247ba0;
-  --color-teal: #70c1b3;
+  --color-purple-600: color-mix(in oklab, var(--purple-base) 90%, black);
+  --color-purple-700: color-mix(in oklab, var(--purple-base) 80%, black);
+  --color-purple-800: color-mix(in oklab, var(--purple-base) 70%, black);
+  --color-purple-900: color-mix(in oklab, var(--purple-base) 60%, black);
 }
 
 /* src/styles/1-core/depth.css */
@@ -119,9 +132,9 @@
   --duration-fast: 150ms;
   --duration-medium: 250ms;
   --ease-spring-snappy: linear( 0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1 );
-  --duration-spring-snappy: 500ms;
+  --duration-spring-snappy: 300ms;
   --ease-spring-bouncy: linear( 0, 0.007, 0.028 2.1%, 0.112 4.6%, 0.224 6.9%, 0.604 14.2%, 0.785 18.1%, 0.922 21.8%, 1.019 25.5%, 1.081 29.4%, 1.112 33.6%, 1.117 37.9%, 1.104 42.6%, 1.045 53.6%, 1.011 60.4%, 0.991 67.3%, 0.985 74.8%, 0.997 91.5%, 1 );
-  --duration-spring-bouncy: 650ms;
+  --duration-spring-bouncy: 450ms;
 }
 
 /* src/styles/1-core/typography.css */
@@ -152,49 +165,48 @@
   --color-surface-strong: var(--color-gray-600);
   --color-surface-overlay-subtle: var(--color-gray-900-trans-50);
   --color-surface-overlay-strong: var(--color-gray-900-trans-10);
-  --color-text-main: #2e3338;
+  --color-text-main: var(--color-gray-800);
   --color-text-muted: var(--color-gray-600);
   --color-text-inverse: #ffffff;
   --color-border: var(--color-gray-200);
   --color-border-subtle: var(--color-gray-100);
   --color-border-strong: var(--color-gray-400);
-  --color-accent: var(--color-blue-500);
-  --color-accent-hover: var(--color-blue-600);
+  --color-primary: var(--color-blue-500);
+  --color-primary-subtle: var(--color-blue-50);
+  --color-primary-strong: var(--color-blue-700);
+  --color-primary-emphasis: var(--color-blue-600);
+  --color-primary-subtle-emphasis: var(--color-blue-100);
+  --color-primary-contrast: var(--color-text-inverse);
   --color-destructive: var(--color-red-500);
-  --color-destructive-soft: var(--color-red-100);
-  --color-destructive-hover: var(--color-red-600);
-  --color-positive: var(--color-green-500);
-  --color-positive-hover: var(--color-green-600);
-  --color-caution: var(--color-yellow-500);
-  --color-caution-hover: var(--color-yellow-600);
-  --color-neutral: var(--color-gray-600);
-  --color-neutral-hover: var(--color-gray-800);
+  --color-destructive-subtle: var(--color-red-50);
+  --color-destructive-strong: var(--color-red-700);
+  --color-destructive-emphasis: var(--color-red-700);
+  --color-destructive-subtle-emphasis: var(--color-red-100);
+  --color-destructive-contrast: var(--color-text-inverse);
+  --color-positive: var(--color-green-600);
+  --color-positive-subtle: var(--color-green-50);
+  --color-positive-strong: var(--color-green-700);
+  --color-positive-emphasis: var(--color-green-700);
+  --color-positive-subtle-emphasis: var(--color-green-200);
+  --color-positive-contrast: var(--color-text-inverse);
+  --color-caution: var(--color-yellow-600);
+  --color-caution-subtle: var(--color-yellow-50);
+  --color-caution-strong: var(--color-yellow-900);
+  --color-caution-emphasis: var(--color-yellow-700);
+  --color-caution-subtle-emphasis: var(--color-yellow-200);
+  --color-caution-contrast: var(--color-text-inverse);
+  --color-neutral: var(--color-gray-200);
+  --color-neutral-subtle: var(--color-gray-100);
+  --color-neutral-strong: var(--color-gray-800);
+  --color-neutral-emphasis: var(--color-gray-400);
+  --color-neutral-subtle-emphasis: var(--color-gray-200);
+  --color-neutral-contrast: var(--color-text-main);
 }
 
 /* src/styles/2-semantic/icons.css */
 :root {
   --icon-scale-default: 1;
   --icon-scale-tight: 0.875;
-}
-
-/* src/styles/2-semantic/tones.css */
-:root {
-  --tone-primary: var(--color-accent);
-  --tone-primary-hover: var(--color-accent-hover);
-  --tone-primary-contrast: var(--color-text-inverse);
-  --tone-danger: var(--color-destructive);
-  --tone-danger-soft: var(--color-destructive-soft);
-  --tone-danger-hover: var(--color-destructive-hover);
-  --tone-danger-contrast: var(--color-text-inverse);
-  --tone-success: var(--color-positive);
-  --tone-success-hover: var(--color-positive-hover);
-  --tone-success-contrast: var(--color-text-inverse);
-  --tone-warning: var(--color-caution);
-  --tone-warning-hover: var(--color-caution-hover);
-  --tone-warning-contrast: var(--color-text-inverse);
-  --tone-neutral: var(--color-neutral);
-  --tone-neutral-hover: var(--color-neutral-hover);
-  --tone-neutral-contrast: var(--color-text-inverse);
 }
 
 /* src/styles/2-semantic/types.css */
@@ -226,9 +238,12 @@
   --button-padding-x-md: var(--space-4);
   --button-padding-y-lg: var(--space-2);
   --button-padding-x-lg: var(--space-4);
-  --button-tone: var(--tone-primary);
-  --button-tone-hover: var(--tone-primary-hover);
-  --button-tone-contrast: var(--tone-primary-contrast);
+  --button-tone: var(--color-primary);
+  --button-tone-subtle: var(--color-primary-subtle);
+  --button-tone-strong: var(--color-primary-strong);
+  --button-tone-emphasis: var(--color-primary-emphasis);
+  --button-tone-subtle-emphasis: var(--color-primary-subtle-emphasis);
+  --button-tone-contrast: var(--color-primary-contrast);
   --button-transition-easing: var(--easing-standard);
   --button-transition-duration: var(--duration-medium);
 }
@@ -717,29 +732,29 @@ ol {
   color: var(--button-tone-contrast);
 }
 .bmd-button[data-variant=solid]:not(:disabled):hover {
-  background-color: var(--button-tone-hover);
+  background-color: var(--button-tone-emphasis);
 }
 .bmd-button[data-variant=outlined] {
   background-color: transparent;
-  color: var(--button-tone);
-  border-color: var(--button-tone);
+  color: var(--button-tone-strong);
+  border-color: var(--button-tone-strong);
 }
 .bmd-button[data-variant=outlined]:not(:disabled):hover {
-  background-color: color-mix(in srgb, var(--button-tone) 20%, transparent);
+  background-color: var(--button-tone-subtle);
 }
 .bmd-button[data-variant=soft] {
-  background-color: color-mix(in srgb, var(--button-tone) 10%, transparent);
-  color: var(--button-tone);
+  background-color: var(--button-tone-subtle);
+  color: var(--button-tone-strong);
 }
 .bmd-button[data-variant=soft]:not(:disabled):hover {
-  background-color: color-mix(in srgb, var(--button-tone) 20%, transparent);
+  background-color: var(--button-tone-subtle-emphasis);
 }
 .bmd-button[data-variant=ghost] {
   background-color: transparent;
-  color: var(--button-tone);
+  color: var(--button-tone-strong);
 }
 .bmd-button[data-variant=ghost]:not(:disabled):hover {
-  background-color: color-mix(in srgb, var(--button-tone) 10%, transparent);
+  background-color: var(--button-tone-subtle);
 }
 .bmd-button[data-size=sm] {
   font: var(--button-font-sm);
@@ -766,24 +781,36 @@ ol {
   border-radius: var(--radius-pill);
 }
 .bmd-button[data-tone=danger] {
-  --button-tone: var(--tone-danger);
-  --button-tone-hover: var(--tone-danger-hover);
-  --button-tone-contrast: var(--tone-danger-contrast);
+  --button-tone: var(--color-destructive);
+  --button-tone-subtle: var(--color-destructive-subtle);
+  --button-tone-strong: var(--color-destructive-strong);
+  --button-tone-emphasis: var(--color-destructive-emphasis);
+  --button-tone-subtle-emphasis: var(--color-destructive-subtle-emphasis);
+  --button-tone-contrast: var(--color-destructive-contrast);
 }
 .bmd-button[data-tone=neutral] {
-  --button-tone: var(--tone-neutral);
-  --button-tone-hover: var(--tone-neutral-hover);
-  --button-tone-contrast: var(--tone-neutral-contrast);
+  --button-tone: var(--color-neutral);
+  --button-tone-subtle: var(--color-neutral-subtle);
+  --button-tone-strong: var(--color-neutral-strong);
+  --button-tone-emphasis: var(--color-neutral-emphasis);
+  --button-tone-subtle-emphasis: var(--color-neutral-subtle-emphasis);
+  --button-tone-contrast: var(--color-neutral-contrast);
 }
 .bmd-button[data-tone=success] {
-  --button-tone: var(--tone-success);
-  --button-tone-hover: var(--tone-success-hover);
-  --button-tone-contrast: var(--tone-success-contrast);
+  --button-tone: var(--color-positive);
+  --button-tone-subtle: var(--color-positive-subtle);
+  --button-tone-strong: var(--color-positive-strong);
+  --button-tone-emphasis: var(--color-positive-emphasis);
+  --button-tone-subtle-emphasis: var(--color-positive-subtle-emphasis);
+  --button-tone-contrast: var(--color-positive-contrast);
 }
 .bmd-button[data-tone=warning] {
-  --button-tone: var(--tone-warning);
-  --button-tone-hover: var(--tone-warning-hover);
-  --button-tone-contrast: var(--tone-warning-contrast);
+  --button-tone: var(--color-caution);
+  --button-tone-subtle: var(--color-caution-subtle);
+  --button-tone-strong: var(--color-caution-strong);
+  --button-tone-emphasis: var(--color-caution-emphasis);
+  --button-tone-subtle-emphasis: var(--color-caution-subtle-emphasis);
+  --button-tone-contrast: var(--color-caution-contrast);
 }
 @supports not (transition-timing-function: linear(0, 1)) {
   .bmd-button {
@@ -1404,7 +1431,7 @@ input[type=range]::-moz-range-thumb {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
-  transition: grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+  transition: grid-template-rows var(--duration-spring-snappy) var(--ease-spring-snappy), opacity var(--duration-medium) ease var(--duration-medium);
 }
 .bmd-disclosure[data-open=true] .bmd-disclosure__panel {
   grid-template-rows: 1fr;
@@ -1465,8 +1492,8 @@ input[type=range]::-moz-range-thumb {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.875rem 1rem;
-  border-bottom: 1px solid #e2e8f0;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 .bmd-sidebar__close-btn {
   display: inline-flex;
@@ -1485,14 +1512,14 @@ input[type=range]::-moz-range-thumb {
 .bmd-sidebar__body {
   flex: 1;
   overflow-y: auto;
-  padding: 0.75rem 0.5rem;
+  padding: var(--space-2) var(--space-4);
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 .bmd-sidebar__footer {
-  padding: 0.75rem 1rem;
-  border-top: 1px solid #e2e8f0;
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--color-border-subtle);
 }
 @media (min-width: 768px) {
   .bmd-sidebar__backdrop {
@@ -1507,7 +1534,7 @@ input[type=range]::-moz-range-thumb {
     overflow: hidden;
     border-right-width: 0;
     transform: none;
-    transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1), border-right-width 240ms ease;
+    transition: width var(--duration-spring-snappy) var(--ease-spring-snappy), border-right-width var(--duration-spring-snappy) var(--ease-spring-snappy);
     flex-shrink: 0;
   }
   .bmd-sidebar.is-open {
