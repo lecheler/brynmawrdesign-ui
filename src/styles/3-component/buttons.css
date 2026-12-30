@@ -22,9 +22,12 @@
   --button-padding-x-lg: var(--space-4);
 
   /* Tone (default = primary) */
-  --button-tone: var(--tone-primary);
-  --button-tone-hover: var(--tone-primary-hover);
-  --button-tone-contrast: var(--tone-primary-contrast);
+  --button-tone: var(--color-primary);
+  --button-tone-subtle: var(--color-primary-subtle);
+  --button-tone-strong: var(--color-primary-strong);
+  --button-tone-emphasis: var(--color-primary-emphasis);
+  --button-tone-subtle-emphasis: var(--color-primary-subtle-emphasis);
+  --button-tone-contrast: var(--color-primary-contrast);
 
   /* Transition */
   --button-transition-easing: var(--easing-standard);

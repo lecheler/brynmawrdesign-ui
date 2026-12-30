@@ -11,7 +11,6 @@
 /* 🟡 LAYER 2: Semantic Maps & Tones */
 @import "./2-semantic/colors.semantic.css";
 @import "./2-semantic/icons.css";
-@import "./2-semantic/tones.css";
 @import "./2-semantic/types.css";
 
 /* 🟢 LAYER 3: Component Blueprints */

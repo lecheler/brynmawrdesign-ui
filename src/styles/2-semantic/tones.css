@@ -6,7 +6,9 @@
      TONE: PRIMARY (Main action / emphasis)
      ───────────────────────────── */
   --tone-primary: var(--color-accent);
-  --tone-primary-hover: var(--color-accent-hover);
+  --tone-primary-emphasis: var(--color-accent-emphasis);
+  --tone-primary-subtle: var(--color-accent-subtle);
+  --tone-primary-subtle-emphasis: var(--color-accent-subtle-emphasis);
   --tone-primary-contrast: var(--color-text-inverse);
 
   /* ─────────────────────────────
@@ -36,5 +38,6 @@
      ───────────────────────────── */
   --tone-neutral: var(--color-neutral);
   --tone-neutral-hover: var(--color-neutral-hover);
+  --tone-neutral-soft: var(--color-neutral-soft);
   --tone-neutral-contrast: var(--color-text-inverse);
 }

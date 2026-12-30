@@ -29,35 +29,35 @@
 }
 
 .bmd-button[data-variant="solid"]:not(:disabled):hover {
-  background-color: var(--button-tone-hover);
+  background-color: var(--button-tone-emphasis);
 }
 
 .bmd-button[data-variant="outlined"] {
   background-color: transparent;
-  color: var(--button-tone);
-  border-color: var(--button-tone);
+  color: var(--button-tone-strong);
+  border-color: var(--button-tone-strong);
 }
 
 .bmd-button[data-variant="outlined"]:not(:disabled):hover {
-  background-color: color-mix(in srgb, var(--button-tone) 20%, transparent);
+  background-color: var(--button-tone-subtle);
 }
 
 .bmd-button[data-variant="soft"] {
-  background-color: color-mix(in srgb, var(--button-tone) 10%, transparent);
-  color: var(--button-tone);
+  background-color: var(--button-tone-subtle);
+  color: var(--button-tone-strong);
 }
 
 .bmd-button[data-variant="soft"]:not(:disabled):hover {
-  background-color: color-mix(in srgb, var(--button-tone) 20%, transparent);
+  background-color: var(--button-tone-subtle-emphasis);
 }
 
 .bmd-button[data-variant="ghost"] {
   background-color: transparent;
-  color: var(--button-tone);
+  color: var(--button-tone-strong);
 }
 
 .bmd-button[data-variant="ghost"]:not(:disabled):hover {
-  background-color: color-mix(in srgb, var(--button-tone) 10%, transparent);
+  background-color: var(--button-tone-subtle);
 }
 
 /* Sizes */
@@ -90,31 +90,41 @@
   border-radius: var(--radius-pill);
 }
 
-/* Tones */
-
 /* Explicit tones */
 .bmd-button[data-tone="danger"] {
-  --button-tone: var(--tone-danger);
-  --button-tone-hover: var(--tone-danger-hover);
-  --button-tone-contrast: var(--tone-danger-contrast);
+  --button-tone: var(--color-destructive);
+  --button-tone-subtle: var(--color-destructive-subtle);
+  --button-tone-strong: var(--color-destructive-strong);
+  --button-tone-emphasis: var(--color-destructive-emphasis);
+  --button-tone-subtle-emphasis: var(--color-destructive-subtle-emphasis);
+  --button-tone-contrast: var(--color-destructive-contrast);
 }
 
 .bmd-button[data-tone="neutral"] {
-  --button-tone: var(--tone-neutral);
-  --button-tone-hover: var(--tone-neutral-hover);
-  --button-tone-contrast: var(--tone-neutral-contrast);
+  --button-tone: var(--color-neutral);
+  --button-tone-subtle: var(--color-neutral-subtle);
+  --button-tone-strong: var(--color-neutral-strong);
+  --button-tone-emphasis: var(--color-neutral-emphasis);
+  --button-tone-subtle-emphasis: var(--color-neutral-subtle-emphasis);
+  --button-tone-contrast: var(--color-neutral-contrast);
 }
 
 .bmd-button[data-tone="success"] {
-  --button-tone: var(--tone-success);
-  --button-tone-hover: var(--tone-success-hover);
-  --button-tone-contrast: var(--tone-success-contrast);
+  --button-tone: var(--color-positive);
+  --button-tone-subtle: var(--color-positive-subtle);
+  --button-tone-strong: var(--color-positive-strong);
+  --button-tone-emphasis: var(--color-positive-emphasis);
+  --button-tone-subtle-emphasis: var(--color-positive-subtle-emphasis);
+  --button-tone-contrast: var(--color-positive-contrast);
 }
 
 .bmd-button[data-tone="warning"] {
-  --button-tone: var(--tone-warning);
-  --button-tone-hover: var(--tone-warning-hover);
-  --button-tone-contrast: var(--tone-warning-contrast);
+  --button-tone: var(--color-caution);
+  --button-tone-subtle: var(--color-caution-subtle);
+  --button-tone-strong: var(--color-caution-strong);
+  --button-tone-emphasis: var(--color-caution-emphasis);
+  --button-tone-subtle-emphasis: var(--color-caution-subtle-emphasis);
+  --button-tone-contrast: var(--color-caution-contrast);
 }
 
 /* Always provide a smooth fallback for older browsers or reduced-motion users */

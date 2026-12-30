@@ -3,7 +3,74 @@
 /* color-x-500: Base color, < 500: lighter tints, > 500: darker shades */
 
 :root {
+  /* ---------- Grays ---------- */
+  /* --gray-base: #bdc3c7; 50514f */
+  --gray-base: #cbcbca;
+  --color-gray-50: color-mix(in oklab, var(--gray-base) 5%, white);
+  --color-gray-100: color-mix(in oklab, var(--gray-base) 15%, white);
+  --color-gray-200: color-mix(in oklab, var(--gray-base) 30%, white);
+  --color-gray-300: color-mix(in oklab, var(--gray-base) 45%, white);
+  --color-gray-400: color-mix(in oklab, var(--gray-base) 60%, white);
+  --color-gray-500: var(--gray-base);
+  --color-gray-600: color-mix(in oklab, var(--gray-base) 90%, black);
+  --color-gray-700: color-mix(in oklab, var(--gray-base) 75%, black);
+  --color-gray-800: color-mix(in oklab, var(--gray-base) 60%, black);
+  --color-gray-900: color-mix(in oklab, var(--gray-base) 50%, black);
+  --color-gray-900-trans-10: color-mix(
+    in oklab,
+    var(--color-gray-900) 90%,
+    transparent
+  );
+  --color-gray-900-trans-50: color-mix(
+    in oklab,
+    var(--color-gray-900) 50%,
+    transparent
+  );
+
+  /* ---------- Reds ---------- */
+  /* --red-base: #e74c3c; */
+  --red-base: #e74c3c;
+  --color-red-50: color-mix(in oklab, var(--red-base) 10%, white);
+  --color-red-100: color-mix(in oklab, var(--red-base) 30%, white);
+  --color-red-200: color-mix(in oklab, var(--red-base) 50%, white);
+  --color-red-300: color-mix(in oklab, var(--red-base) 65%, white);
+  --color-red-400: color-mix(in oklab, var(--red-base) 80%, white);
+  --color-red-500: var(--red-base);
+  --color-red-600: color-mix(in oklab, var(--red-base) 90%, black);
+  --color-red-700: color-mix(in oklab, var(--red-base) 75%, black);
+  --color-red-800: color-mix(in oklab, var(--red-base) 65%, black);
+  --color-red-900: color-mix(in oklab, var(--red-base) 55%, black);
+
+  /* --------- Oranges ---------- */
+  --orange-base: #f39c12;
+  --color-orange-50: color-mix(in oklab, var(--orange-base) 10%, white);
+  --color-orange-100: color-mix(in oklab, var(--orange-base) 30%, white);
+  --color-orange-200: color-mix(in oklab, var(--orange-base) 50%, white);
+  --color-orange-300: color-mix(in oklab, var(--orange-base) 65%, white);
+  --color-orange-400: color-mix(in oklab, var(--orange-base) 80%, white);
+  --color-orange-500: var(--orange-base);
+  --color-orange-600: color-mix(in oklab, var(--orange-base) 95%, black);
+  --color-orange-700: color-mix(in oklab, var(--orange-base) 80%, black);
+  --color-orange-800: color-mix(in oklab, var(--orange-base) 70%, black);
+  --color-orange-900: color-mix(in oklab, var(--orange-base) 60%, black);
+
+  /* --------- Yellows ---------- */
+  /* --yellow-base: #f7d217; */
+  --yellow-base: #ffe066;
+
+  --color-yellow-50: color-mix(in oklab, var(--yellow-base) 10%, white);
+  --color-yellow-100: color-mix(in oklab, var(--yellow-base) 30%, white);
+  --color-yellow-200: color-mix(in oklab, var(--yellow-base) 50%, white);
+  --color-yellow-300: color-mix(in oklab, var(--yellow-base) 70%, white);
+  --color-yellow-400: color-mix(in oklab, var(--yellow-base) 90%, white);
+  --color-yellow-500: var(--yellow-base);
+  --color-yellow-600: color-mix(in oklab, var(--yellow-base) 90%, black);
+  --color-yellow-700: color-mix(in oklab, var(--yellow-base) 80%, black);
+  --color-yellow-800: color-mix(in oklab, var(--yellow-base) 70%, black);
+  --color-yellow-900: color-mix(in oklab, var(--yellow-base) 60%, black);
+
   /* ---------- Greens ---------- */
+  /* --green-base: #2ecc71; 70c1b3, 84a98c */
   --green-base: #2ecc71;
   --color-green-50: color-mix(in oklab, var(--green-base) 10%, white);
   --color-green-100: color-mix(in oklab, var(--green-base) 20%, white);
@@ -11,91 +78,43 @@
   --color-green-300: color-mix(in oklab, var(--green-base) 60%, white);
   --color-green-400: color-mix(in oklab, var(--green-base) 80%, white);
   --color-green-500: var(--green-base);
-  --color-green-600: color-mix(in oklab, var(--green-base) 80%, black);
-  --color-green-700: color-mix(in oklab, var(--green-base) 60%, black);
-  --color-green-800: color-mix(in oklab, var(--green-base) 40%, black);
-  --color-green-900: color-mix(in oklab, var(--green-base) 20%, black);
+  --color-green-600: color-mix(in oklab, var(--green-base) 90%, black);
+  --color-green-700: color-mix(in oklab, var(--green-base) 80%, black);
+  --color-green-800: color-mix(in oklab, var(--green-base) 70%, black);
+  --color-green-900: color-mix(in oklab, var(--green-base) 60%, black);
 
   /* ---------- Blues ---------- */
-  --blue-base: #3498db;
+  /* --blue-base: 3498db */
+  --blue-base: #247ba0;
   --color-blue-50: color-mix(in oklab, var(--blue-base) 10%, white);
   --color-blue-100: color-mix(in oklab, var(--blue-base) 20%, white);
   --color-blue-200: color-mix(in oklab, var(--blue-base) 40%, white);
   --color-blue-300: color-mix(in oklab, var(--blue-base) 60%, white);
   --color-blue-400: color-mix(in oklab, var(--blue-base) 80%, white);
   --color-blue-500: var(--blue-base);
-  --color-blue-600: color-mix(in oklab, var(--blue-base) 80%, black);
-  --color-blue-700: color-mix(in oklab, var(--blue-base) 60%, black);
-  --color-blue-800: color-mix(in oklab, var(--blue-base) 40%, black);
-  --color-blue-900: color-mix(in oklab, var(--blue-base) 20%, black);
-
-  /* ---------- Reds ---------- */
-  /* --red-base: #e74c3c; */
-  --red-base: #e74c3c;
-  --color-red-50: color-mix(in oklab, var(--red-base) 10%, white);
-  --color-red-100: color-mix(in oklab, var(--red-base) 20%, white);
-  --color-red-200: color-mix(in oklab, var(--red-base) 40%, white);
-  --color-red-300: color-mix(in oklab, var(--red-base) 60%, white);
-  --color-red-400: color-mix(in oklab, var(--red-base) 10%, white);
-  --color-red-500: var(--red-base);
-  --color-red-600: color-mix(in oklab, var(--red-base) 80%, black);
-  --color-red-700: color-mix(in oklab, var(--red-base) 60%, black);
-  --color-red-800: color-mix(in oklab, var(--red-base) 40%, black);
-  --color-red-900: color-mix(in oklab, var(--red-base) 20%, black);
-
-  /* --------- Oranges ---------- */
-  --orange-base: #f39c12;
-  --color-orange-500: var(--orange-base);
+  --color-blue-600: color-mix(in oklab, var(--blue-base) 90%, black);
+  --color-blue-700: color-mix(in oklab, var(--blue-base) 80%, black);
+  --color-blue-800: color-mix(in oklab, var(--blue-base) 70%, black);
+  --color-blue-900: color-mix(in oklab, var(--blue-base) 60%, black);
 
   /* --------- Purples ---------- */
   --purple-base: #9b59b6;
+  --color-purple-50: color-mix(in oklab, var(--purple-base) 10%, white);
+  --color-purple-100: color-mix(in oklab, var(--purple-base) 20%, white);
+  --color-purple-200: color-mix(in oklab, var(--purple-base) 40%, white);
+  --color-purple-300: color-mix(in oklab, var(--purple-base) 60%, white);
+  --color-purple-400: color-mix(in oklab, var(--purple-base) 80%, white);
   --color-purple-500: var(--purple-base);
-
-  /* --------- Yellows ---------- */
-  --yellow-base: #f7d217;
-
-  --color-yellow-50: color-mix(in oklab, var(--yellow-base) 10%, white);
-  --color-yellow-100: color-mix(in oklab, var(--yellow-base) 20%, white);
-  --color-yellow-200: color-mix(in oklab, var(--yellow-base) 40%, white);
-  --color-yellow-300: color-mix(in oklab, var(--yellow-base) 60%, white);
-  --color-yellow-400: color-mix(in oklab, var(--yellow-base) 80%, white);
-  --color-yellow-500: var(--yellow-base);
-  --color-yellow-600: color-mix(in oklab, var(--yellow-base) 80%, black);
-  --color-yellow-700: color-mix(in oklab, var(--yellow-base) 60%, black);
-  --color-yellow-800: color-mix(in oklab, var(--yellow-base) 40%, black);
-  --color-yellow-900: color-mix(in oklab, var(--yellow-base) 20%, black);
-
-  /* ---------- Grays ---------- */
-  --gray-base: #bdc3c7;
-
-  --color-gray-50: color-mix(in oklab, var(--gray-base) 10%, white);
-  --color-gray-100: color-mix(in oklab, var(--gray-base) 20%, white);
-  --color-gray-200: color-mix(in oklab, var(--gray-base) 40%, white);
-  --color-gray-300: color-mix(in oklab, var(--gray-base) 60%, white);
-  --color-gray-400: color-mix(in oklab, var(--gray-base) 80%, white);
-  --color-gray-500: var(--gray-base);
-  --color-gray-600: color-mix(in oklab, var(--gray-base) 80%, black);
-  --color-gray-700: color-mix(in oklab, var(--gray-base) 60%, black);
-  --color-gray-800: color-mix(in oklab, var(--gray-base) 40%, black);
-  --color-gray-900: color-mix(in oklab, var(--gray-base) 20%, black);
-
-  --color-gray-900-trans-10: color-mix(
-    in oklab,
-    var(--color-gray-900) 90%,
-    transparent
-  );
-
-  --color-gray-900-trans-50: color-mix(
-    in oklab,
-    var(--color-gray-900) 50%,
-    transparent
-  );
+  --color-purple-600: color-mix(in oklab, var(--purple-base) 90%, black);
+  --color-purple-700: color-mix(in oklab, var(--purple-base) 80%, black);
+  --color-purple-800: color-mix(in oklab, var(--purple-base) 70%, black);
+  --color-purple-900: color-mix(in oklab, var(--purple-base) 60%, black);
 
   /* ---------- Experimenting with a different palette ---------- */
   /* Sunset Bliss: https://coolors.co/palette/50514f-f25f5c-ffe066-247ba0-70c1b3 */
-  --color-charcoal: #50514f;
+  /* --color-charcoal: #50514f;
   --color-coral: #f25f5c;
   --color-gold: #ffe066;
   --color-cerulean: #247ba0;
-  --color-teal: #70c1b3;
+  --color-teal: #70c1b3; */
 }
