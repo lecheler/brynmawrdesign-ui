@@ -6,8 +6,8 @@
   "compilerOptions": {
     /* ... other options ... */
     "jsx": "react",
-    "esModuleInterop": true,
-    "moduleResolution": "node",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
     "declaration": true /* Generate declaration files (.d.ts) */,
     "outDir": "./dist" /* Output directory for compiled files */
   },

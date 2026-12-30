@@ -11,7 +11,7 @@
   --color-surface-overlay-strong: var(--color-gray-900-trans-10);
 
   /* Text */
-  --color-text-main: #2e3338;
+  --color-text-main: var(--color-gray-700);
   --color-text-muted: var(--color-gray-600);
   --color-text-inverse: #ffffff;
 
@@ -20,24 +20,43 @@
   --color-border-subtle: var(--color-gray-100);
   --color-border-strong: var(--color-gray-400);
 
-  /* Accent */
-  --color-accent: var(--color-blue-500);
-  --color-accent-hover: var(--color-blue-600);
+  /* Primary */
+  --color-primary: var(--color-blue-500);
+  --color-primary-subtle: var(--color-blue-50);
+  --color-primary-strong: var(--color-blue-700);
+  --color-primary-emphasis: var(--color-blue-600);
+  --color-primary-subtle-emphasis: var(--color-blue-100);
+  --color-primary-contrast: var(--color-text-inverse);
 
   /* Destructive */
-  --color-destructive: var(--color-red-500);
-  --color-destructive-soft: var(--color-red-100);
-  --color-destructive-hover: var(--color-red-600);
+  --color-destructive: var(--color-red-400);
+  --color-destructive-subtle: var(--color-red-50);
+  --color-destructive-strong: var(--color-red-900);
+  --color-destructive-emphasis: var(--color-red-600);
+  --color-destructive-subtle-emphasis: var(--color-red-200);
+  --color-destructive-contrast: var(--color-text-inverse);
 
   /* Positive */
   --color-positive: var(--color-green-500);
-  --color-positive-hover: var(--color-green-600);
+  --color-positive-subtle: var(--color-green-50);
+  --color-positive-strong: var(--color-green-900);
+  --color-positive-emphasis: var(--color-green-600);
+  --color-positive-subtle-emphasis: var(--color-green-200);
+  --color-positive-contrast: var(--color-text-inverse);
 
   /* Caution */
-  --color-caution: var(--color-yellow-500);
-  --color-caution-hover: var(--color-yellow-600);
+  --color-caution: var(--color-yellow-400);
+  --color-caution-subtle: var(--color-yellow-50);
+  --color-caution-strong: var(--color-yellow-900);
+  --color-caution-emphasis: var(--color-yellow-600);
+  --color-caution-subtle-emphasis: var(--color-yellow-200);
+  --color-caution-contrast: var(--color-text-inverse);
 
   /* Neutral */
-  --color-neutral: var(--color-gray-600);
-  --color-neutral-hover: var(--color-gray-800);
+  --color-neutral: var(--color-gray-400);
+  --color-neutral-subtle: var(--color-gray-50);
+  --color-neutral-strong: var(--color-gray-900);
+  --color-neutral-emphasis: var(--color-gray-600);
+  --color-neutral-subtle-emphasis: var(--color-gray-200);
+  --color-neutral-contrast: var(--color-text-inverse);
 }

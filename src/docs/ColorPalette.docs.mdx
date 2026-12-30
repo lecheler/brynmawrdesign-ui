@@ -1,0 +1,60 @@
+import { useEffect, useState } from "react";
+import { Meta, ColorPalette, ColorItem } from "@storybook/addon-docs/blocks";
+import {
+  DynamicColorItem,
+  borders,
+  surfaces,
+  tones,
+  neutrals,
+  primaries,
+  successes,
+  warnings,
+  destructives,
+} from "./DynamicColorItem";
+
+<Meta title="Foundations/Color Palette" />
+
+# Color Palette
+
+## Semantic
+
+### Borders & Surfaces
+
+<ColorPalette>
+  <ColorItem title={"Surfaces"} subtitle={"Surface colors"} colors={surfaces} />
+  <ColorItem
+    title={"Borders"}
+    subtitle={"Default outlines, dividers, etc."}
+    colors={borders}
+  />
+</ColorPalette>
+
+## Tones
+
+<ColorItem
+  title={"Base Tones"}
+  subtitle={"Tone colors used for details below"}
+  colors={tones}
+/>
+
+<ColorItem title={"Neutral"} subtitle={"Neutral tones"} colors={neutrals} />
+<ColorItem title={"Primary"} subtitle={"Primary tones"} colors={primaries} />
+<ColorItem title={"Success"} subtitle={"Positive tones"} colors={successes} />
+<ColorItem title={"Warning"} subtitle={"Cautionary tones"} colors={warnings} />
+<ColorItem
+  title={"Danger"}
+  subtitle={"Destructive tones"}
+  colors={destructives}
+/>
+
+## Base Color Palette
+
+<ColorPalette>
+  <DynamicColorItem title="Grays" prefix="gray" />
+  <DynamicColorItem title="Reds" prefix="red" />
+  <DynamicColorItem title="Oranges" prefix="orange" />
+  <DynamicColorItem title="Yellows" prefix="yellow" />
+  <DynamicColorItem title="Greens" prefix="green" />
+  <DynamicColorItem title="Blues" prefix="blue" />
+  <DynamicColorItem title="Purples" prefix="purple" />
+</ColorPalette>

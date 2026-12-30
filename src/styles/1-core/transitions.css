@@ -32,7 +32,7 @@
     1.004 83.8%,
     1
   );
-  --duration-spring-snappy: 500ms;
+  --duration-spring-snappy: 300ms;
 
   /* Motion playful/bouncy spring (stiffness: 300, damping: 20, mass: 1) */
   --ease-spring-bouncy: linear(
@@ -56,5 +56,5 @@
     0.997 91.5%,
     1
   );
-  --duration-spring-bouncy: 650ms;
+  --duration-spring-bouncy: 450ms;
 }
