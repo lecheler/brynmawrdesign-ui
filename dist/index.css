@@ -67,6 +67,7 @@
   --color-gray-800: color-mix(in oklab, var(--gray-base) 40%, black);
   --color-gray-900: color-mix(in oklab, var(--gray-base) 20%, black);
   --color-gray-900-trans-10: color-mix( in oklab, var(--color-gray-900) 90%, transparent );
+  --color-gray-900-trans-50: color-mix( in oklab, var(--color-gray-900) 50%, transparent );
   --color-charcoal: #50514f;
   --color-coral: #f25f5c;
   --color-gold: #ffe066;
@@ -149,7 +150,8 @@
   --color-surface: #ffffff;
   --color-surface-subtle: var(--color-gray-50);
   --color-surface-strong: var(--color-gray-600);
-  --color-surface-overlay: var(--color-gray-900-trans-10);
+  --color-surface-overlay-subtle: var(--color-gray-900-trans-50);
+  --color-surface-overlay-strong: var(--color-gray-900-trans-10);
   --color-text-main: #2e3338;
   --color-text-muted: var(--color-gray-600);
   --color-text-inverse: #ffffff;
@@ -1067,7 +1069,7 @@ input[type=range]::-moz-range-thumb {
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: var(--color-surface-overlay);
+  background-color: var(--color-surface-overlay-strong);
   z-index: var(--z-index-modal, 40);
 }
 .bmd-modal__container {
@@ -1426,8 +1428,8 @@ input[type=range]::-moz-range-thumb {
 .bmd-sidebar__backdrop {
   position: fixed;
   inset: 0;
-  z-index: 40;
-  background-color: rgba(15, 23, 42, 0.45);
+  z-index: var(--z-index-sticky, 10);
+  background-color: var(--color-surface-overlay-subtle);
   opacity: 0;
   pointer-events: none;
   transition: opacity 220ms ease;
@@ -1437,7 +1439,7 @@ input[type=range]::-moz-range-thumb {
   pointer-events: auto;
 }
 .bmd-sidebar {
-  --sidebar-width: 260px;
+  --sidebar-width: 300px;
   position: fixed;
   top: 0;
   bottom: 0;
@@ -1445,8 +1447,8 @@ input[type=range]::-moz-range-thumb {
   z-index: var(--z-index-sticky, 10);
   width: var(--sidebar-width);
   max-width: 85vw;
-  background-color: #f8fafc;
-  border-right: 1px solid #e2e8f0;
+  background-color: var(--color-surface);
+  border-right: 1px solid var(--color-border-subtle);
   transform: translateX(-100%);
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
