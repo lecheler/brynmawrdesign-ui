@@ -35,7 +35,7 @@
 .bmd-button[data-variant="outlined"] {
   background-color: transparent;
   color: var(--button-tone-strong);
-  border-color: var(--button-tone);
+  border-color: var(--button-tone-strong);
 }
 
 .bmd-button[data-variant="outlined"]:not(:disabled):hover {
