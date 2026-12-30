@@ -7,7 +7,8 @@
   /* #f3f5f6 */
   --color-surface-subtle: var(--color-gray-50);
   --color-surface-strong: var(--color-gray-600);
-  --color-surface-overlay: var(--color-gray-900-trans-10);
+  --color-surface-overlay-subtle: var(--color-gray-900-trans-50);
+  --color-surface-overlay-strong: var(--color-gray-900-trans-10);
 
   /* Text */
   --color-text-main: #2e3338;
