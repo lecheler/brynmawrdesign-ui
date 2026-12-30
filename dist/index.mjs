@@ -34,6 +34,9 @@ var download_default = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640
 // src/components/Icon/svgs/exclamation.svg
 var exclamation_default = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">\n  <path d="M352 576L288 576L288 512L352 512L352 576zM352 448L288 448L272 64L368 64L352 448z" />\n</svg>\n';
 
+// src/components/Icon/svgs/filter.svg
+var filter_default = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">\n  <path\n    d="M0 88C0 74.7 10.7 64 24 64l464 0c13.3 0 24 10.7 24 24s-10.7 24-24 24L24 112C10.7 112 0 101.3 0 88zM96 256c0-13.3 10.7-24 24-24l272 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-272 0c-13.3 0-24-10.7-24-24zM320 424c0 13.3-10.7 24-24 24l-80 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l80 0c13.3 0 24 10.7 24 24z" />\n</svg>\n';
+
 // src/components/Icon/svgs/map.svg
 var map_default = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">\n  <path\n    d="M512 48c0-11.1-5.7-21.4-15.2-27.2s-21.2-6.4-31.1-1.4L349.5 77.5 170.1 17.6c-8.1-2.7-16.8-2.1-24.4 1.7l-128 64C6.8 88.8 0 99.9 0 112L0 464c0 11.1 5.7 21.4 15.2 27.2s21.2 6.4 31.1 1.4l116.1-58.1 179.4 59.8c8.1 2.7 16.8 2.1 24.4-1.7l128-64c10.8-5.4 17.7-16.5 17.7-28.6l0-352zM192 376.9l0-284.5 128 42.7 0 284.5-128-42.7z" />\n</svg>\n';
 
@@ -70,6 +73,7 @@ var ChevronsLeft = chevrons_left_default;
 var Check = check_default;
 var Download = download_default;
 var Exclamation = exclamation_default;
+var Filter = filter_default;
 var Map2 = map_default;
 var Pen = pen_default;
 var Plus = plus_default;
@@ -91,6 +95,7 @@ var ICONS = {
   chevronsLeft: ChevronsLeft,
   check: Check,
   download: Download,
+  filter: Filter,
   map: Map2,
   pen: Pen,
   plus: Plus,
@@ -489,7 +494,7 @@ function Table2({ data, columns, showFilters = false }) {
           "--button-anchor": anchorName
         }
       },
-      /* @__PURE__ */ React11.createElement(Filter, { column: header.column })
+      /* @__PURE__ */ React11.createElement(Filter2, { column: header.column })
     )) : null));
   })))), /* @__PURE__ */ React11.createElement("tbody", null, table.getRowModel().rows.map((row) => /* @__PURE__ */ React11.createElement("tr", { key: row.id }, row.getAllCells().map((cell) => /* @__PURE__ */ React11.createElement("td", { key: cell.id }, /* @__PURE__ */ React11.createElement(table.FlexRender, { cell }))))))), /* @__PURE__ */ React11.createElement(PaginationControls, { table }));
 }
@@ -558,7 +563,7 @@ var PaginationControls = ({ table }) => {
     /* @__PURE__ */ React11.createElement("option", { value: Infinity }, "Show All")
   )));
 };
-function Filter({
+function Filter2({
   column
 }) {
   const { filterVariant } = column.columnDef.meta ?? {};
@@ -10294,7 +10299,7 @@ var BarChart = ({ height = 500, ...props }) => {
               },
               initial: {
                 height: 0,
-                opacity: 0,
+                opacity: 0.5,
                 backgroundColor: "var(--color-surface-strong)"
               },
               animate: {
@@ -10494,6 +10499,7 @@ export {
   Grid,
   Heading,
   Hero,
+  ICONS,
   Icon,
   Inline,
   Input,

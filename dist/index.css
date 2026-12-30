@@ -212,9 +212,9 @@
 
 /* src/styles/3-component/buttons.css */
 :root {
-  --button-font-sm: var(--font-weight-medium) var(--font-size-1)/1.2 var(--font-family-sans);
-  --button-font-md: var(--font-weight-medium) var(--font-size-3)/1.2 var(--font-family-sans);
-  --button-font-lg: var(--font-weight-bold) var(--font-size-4)/1.2 var(--font-family-sans);
+  --button-font-sm: var(--font-weight-regular) var(--font-size-1)/1.2 var(--font-family-sans);
+  --button-font-md: var(--font-weight-regular) var(--font-size-3)/1.2 var(--font-family-sans);
+  --button-font-lg: var(--font-weight-regular) var(--font-size-4)/1.2 var(--font-family-sans);
   --button-gap-sm: var(--space-1);
   --button-gap-md: var(--space-1);
   --button-gap-lg: var(--space-2);
@@ -1068,7 +1068,7 @@ input[type=range]::-moz-range-thumb {
   justify-content: center;
   align-items: center;
   background-color: var(--color-surface-overlay);
-  z-index: var(--z-index-modal);
+  z-index: var(--z-index-modal, 40);
 }
 .bmd-modal__container {
   width: 100%;
@@ -1193,7 +1193,7 @@ input[type=range]::-moz-range-thumb {
   position: fixed;
   top: 0;
   inset-inline: 0;
-  z-index: var(--z-index-sticky, 10);
+  z-index: var(--z-index-overlay, 20);
   box-shadow: var(--shadow-md);
   height: 4rem;
 }
@@ -1442,7 +1442,7 @@ input[type=range]::-moz-range-thumb {
   top: 0;
   bottom: 0;
   left: 0;
-  z-index: 50;
+  z-index: var(--z-index-sticky, 10);
   width: var(--sidebar-width);
   max-width: 85vw;
   background-color: #f8fafc;
