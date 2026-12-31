@@ -4,21 +4,21 @@
 :root {
   /* Surfaces */
   --color-surface: #ffffff;
-  /* #f3f5f6 */
-  --color-surface-subtle: var(--color-gray-50);
-  --color-surface-strong: var(--color-gray-600);
+  --color-surface-subtle: var(--color-gray-100);
+  --color-surface-strong: var(--color-gray-300);
   --color-surface-overlay-subtle: var(--color-gray-900-trans-50);
   --color-surface-overlay-strong: var(--color-gray-900-trans-10);
 
   /* Text */
-  --color-text-main: var(--color-gray-800);
-  --color-text-muted: var(--color-gray-600);
+  --color-text-main: var(--color-gray-900);
+  --color-text-muted: var(--color-gray-800);
+  --color-text-bright: var(--color-primary-strong);
   --color-text-inverse: #ffffff;
 
   /* Borders */
-  --color-border: var(--color-gray-200);
-  --color-border-subtle: var(--color-gray-100);
-  --color-border-strong: var(--color-gray-400);
+  --color-border: var(--color-gray-500);
+  --color-border-subtle: var(--color-gray-200);
+  --color-border-strong: var(--color-gray-700);
 
   /* Primary */
   --color-primary: var(--color-blue-500);
