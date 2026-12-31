@@ -230,9 +230,9 @@
   --button-font-sm: var(--font-weight-regular) var(--font-size-1)/1.2 var(--font-family-sans);
   --button-font-md: var(--font-weight-regular) var(--font-size-3)/1.2 var(--font-family-sans);
   --button-font-lg: var(--font-weight-regular) var(--font-size-4)/1.2 var(--font-family-sans);
-  --button-gap-sm: var(--space-1);
-  --button-gap-md: var(--space-1);
-  --button-gap-lg: var(--space-2);
+  --button-gap-sm: var(--space-2);
+  --button-gap-md: var(--space-2);
+  --button-gap-lg: var(--space-3);
   --button-padding-y-sm: var(--space-2);
   --button-padding-x-sm: var(--space-4);
   --button-padding-y-md: var(--space-2);
@@ -245,8 +245,8 @@
   --button-tone-emphasis: var(--color-primary-emphasis);
   --button-tone-subtle-emphasis: var(--color-primary-subtle-emphasis);
   --button-tone-contrast: var(--color-primary-contrast);
-  --button-transition-easing: var(--easing-standard);
-  --button-transition-duration: var(--duration-medium);
+  --button-transition-easing: var(--ease-spring-snappy);
+  --button-transition-duration: var(--duration-spring-snappy);
 }
 
 /* src/styles/3-component/cards.css */
@@ -719,10 +719,10 @@ ol {
   cursor: pointer;
   font: var(--button-font);
   gap: var(--button-gap-md);
-  transition: transform var(--duration-spring-snappy) var(--ease-spring-snappy);
+  transition: transform var(--button-transition-duration) var(--button-transition-easing);
   &:disabled {
-    background-color: var(--input-disabled-bg);
-    color: var(--input-disabled-text);
+    background-color: var(--color-surface-strong);
+    color: var(--color-border-strong);
     cursor: not-allowed;
   }
   &:active {
@@ -732,6 +732,10 @@ ol {
 .bmd-button[data-variant=solid] {
   background-color: var(--button-tone);
   color: var(--button-tone-contrast);
+  &:disabled {
+    background-color: var(--color-surface-strong);
+    color: var(--color-border-strong);
+  }
 }
 .bmd-button[data-variant=solid]:not(:disabled):hover {
   background-color: var(--button-tone-emphasis);
@@ -740,6 +744,10 @@ ol {
   background-color: transparent;
   color: var(--button-tone-strong);
   border-color: var(--button-tone-strong);
+  &:disabled {
+    border-color: var(--color-border);
+    color: var(--color-border-strong);
+  }
 }
 .bmd-button[data-variant=outlined]:not(:disabled):hover {
   background-color: var(--button-tone-subtle);
@@ -747,6 +755,10 @@ ol {
 .bmd-button[data-variant=soft] {
   background-color: var(--button-tone-subtle);
   color: var(--button-tone-strong);
+  &:disabled {
+    background-color: var(--color-surface-subtle);
+    color: var(--color-border-strong);
+  }
 }
 .bmd-button[data-variant=soft]:not(:disabled):hover {
   background-color: var(--button-tone-subtle-emphasis);
@@ -754,6 +766,9 @@ ol {
 .bmd-button[data-variant=ghost] {
   background-color: transparent;
   color: var(--button-tone-strong);
+  &:disabled {
+    color: var(--color-border-strong);
+  }
 }
 .bmd-button[data-variant=ghost]:not(:disabled):hover {
   background-color: var(--button-tone-subtle);
@@ -1149,7 +1164,7 @@ input[type=range]::-moz-range-thumb {
   gap: var(--space-1, 0.25rem);
   padding: var(--space-1, 0.25rem) var(--space-4, 1rem);
   border-radius: var(--radius-full, 9999px);
-  background-color: var(--color-neutral-subtle);
+  background-color: var(--bmd-pill-bg);
   color: var(--color-neutral-strong);
   cursor: pointer;
   transition: all 0.2s ease-in-out;
@@ -1492,7 +1507,7 @@ input[type=range]::-moz-range-thumb {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-6);
   border-bottom: 1px solid var(--color-border-subtle);
 }
 .bmd-sidebar__close-btn {
@@ -1512,13 +1527,13 @@ input[type=range]::-moz-range-thumb {
 .bmd-sidebar__body {
   flex: 1;
   overflow-y: auto;
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-6);
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 .bmd-sidebar__footer {
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-6);
   border-top: 1px solid var(--color-border-subtle);
 }
 @media (min-width: 768px) {
