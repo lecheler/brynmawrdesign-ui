@@ -5,15 +5,18 @@ import { Button, type ButtonShape, type ButtonSize } from "./Button";
 import { Inline } from "../Inline/Inline";
 import { Stack } from "../Stack/Stack";
 import { Grid } from "../Grid/Grid";
-import { IconName, ICONS } from "../Icon/Icon";
+import { IconName } from "../Icon/Icon";
 
 const TONES = ["primary", "danger", "success", "warning", "neutral"];
 const SIZES = ["sm", "md", "lg"];
 const SHAPES = ["square", "rounded", "pill"];
 const VARIANTS = ["solid", "outlined", "soft", "ghost"];
 const ICON_NAMES = [
-  "check",
+  "arrowUp",
+  "arrowDown",
+  "calendar",
   "chart",
+  "check",
   "chevronRight",
   "chevronLeft",
   "chevronsRight",
@@ -21,13 +24,14 @@ const ICON_NAMES = [
   "download",
   "filter",
   "map",
+  "pen",
+  "plus",
   "search",
   "star",
   "warning",
-  "x",
   "table",
   "trash",
-  "pen",
+  "x",
 ];
 
 const meta = preview.meta({
@@ -80,7 +84,7 @@ export const WithIcon = meta.story({
   },
   argTypes: {
     label: { control: false },
-    tone: { control: { disable: true } },
+    icon: { control: { disable: true } },
   },
   render: (args) => {
     return (
@@ -90,7 +94,7 @@ export const WithIcon = meta.story({
             <Button
               key={i}
               label={icon}
-              tone={"neutral"}
+              tone={args.tone}
               variant={args.variant}
               size={args.size}
               shape={args.shape}

@@ -8,9 +8,9 @@
     var(--font-family-sans); /* 16px Text */
 
   /* Gap & Padding */
-  --button-gap-sm: var(--space-1);
-  --button-gap-md: var(--space-1);
-  --button-gap-lg: var(--space-2);
+  --button-gap-sm: var(--space-2);
+  --button-gap-md: var(--space-2);
+  --button-gap-lg: var(--space-3);
 
   --button-padding-y-sm: var(--space-2);
   --button-padding-x-sm: var(--space-4);
@@ -30,6 +30,6 @@
   --button-tone-contrast: var(--color-primary-contrast);
 
   /* Transition */
-  --button-transition-easing: var(--easing-standard);
-  --button-transition-duration: var(--duration-medium);
+  --button-transition-easing: var(--ease-spring-snappy);
+  --button-transition-duration: var(--duration-spring-snappy);
 }

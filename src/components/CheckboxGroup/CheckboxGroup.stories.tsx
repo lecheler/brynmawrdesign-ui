@@ -10,7 +10,9 @@ const meta = preview.meta({
   title: "Components/CheckboxGroup",
   component: CheckboxGroup,
   tags: ["autodocs"],
-  args: {},
+  args: {
+    dismissible: true,
+  },
   argTypes: {},
 });
 

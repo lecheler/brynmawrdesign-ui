@@ -9,11 +9,12 @@
   font: var(--button-font);
   gap: var(--button-gap-md);
 
-  transition: transform var(--duration-spring-snappy) var(--ease-spring-snappy);
+  transition: transform var(--button-transition-duration)
+    var(--button-transition-easing);
 
   &:disabled {
-    background-color: var(--input-disabled-bg);
-    color: var(--input-disabled-text);
+    background-color: var(--color-surface-strong);
+    color: var(--color-border-strong);
     cursor: not-allowed;
   }
 
@@ -26,6 +27,10 @@
 .bmd-button[data-variant="solid"] {
   background-color: var(--button-tone);
   color: var(--button-tone-contrast);
+  &:disabled {
+    background-color: var(--color-surface-strong);
+    color: var(--color-border-strong);
+  }
 }
 
 .bmd-button[data-variant="solid"]:not(:disabled):hover {
@@ -36,6 +41,10 @@
   background-color: transparent;
   color: var(--button-tone-strong);
   border-color: var(--button-tone-strong);
+  &:disabled {
+    border-color: var(--color-border);
+    color: var(--color-border-strong);
+  }
 }
 
 .bmd-button[data-variant="outlined"]:not(:disabled):hover {
@@ -45,6 +54,10 @@
 .bmd-button[data-variant="soft"] {
   background-color: var(--button-tone-subtle);
   color: var(--button-tone-strong);
+  &:disabled {
+    background-color: var(--color-surface-subtle);
+    color: var(--color-border-strong);
+  }
 }
 
 .bmd-button[data-variant="soft"]:not(:disabled):hover {
@@ -54,6 +67,9 @@
 .bmd-button[data-variant="ghost"] {
   background-color: transparent;
   color: var(--button-tone-strong);
+  &:disabled {
+    color: var(--color-border-strong);
+  }
 }
 
 .bmd-button[data-variant="ghost"]:not(:disabled):hover {
