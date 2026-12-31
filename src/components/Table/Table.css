@@ -1,7 +1,7 @@
 .bmd-table {
   text-align: left;
   overflow: hidden;
-  border-radius: var(--radius-lg);
+  border-radius: var(--table-border-radius);
 
   table {
     width: 100%;
@@ -21,9 +21,9 @@
   }
 
   th {
-    background-color: var(--color-accent);
+    background-color: var(--color-neutral-strong);
     &:hover {
-      background-color: var(--color-accent-hover);
+      background-color: var(--color-neutral-contrast);
     }
     color: var(--color-text-inverse);
     padding: var(--table-header-padding-y) var(--table-header-padding-x);

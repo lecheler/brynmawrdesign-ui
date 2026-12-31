@@ -3,10 +3,12 @@
   --table-header-font: var(--type-ui-label);
   --table-row-font: var(--type-body-main);
 
+  --table-border-radius: var(--radius-sm);
+
   /* Colors */
   --table-row-even-color: var(--color-surface);
   --table-row-odd-color: var(--color-surface-subtle);
-  --table-controls-color: var(--color-surface);
+  --table-controls-color: var(--color-surface-subtle);
 
   /* Padding and Spacing */
   --table-header-padding-y: var(--space-3);
