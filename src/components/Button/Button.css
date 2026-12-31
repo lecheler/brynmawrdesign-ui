@@ -81,18 +81,27 @@
   font: var(--button-font-sm);
   padding: var(--button-padding-y-sm) var(--button-padding-x-sm);
   gap: var(--button-gap-sm);
+  &.icon-only {
+    padding: var(--button-padding-y-sm) var(--button-padding-y-sm);
+  }
 }
 
 .bmd-button[data-size="md"] {
   font: var(--button-font-md);
   padding: var(--button-padding-y-md) var(--button-padding-x-md);
   gap: var(--button-gap-md);
+  &.icon-only {
+    padding: var(--button-padding-y-md) var(--button-padding-y-md);
+  }
 }
 
 .bmd-button[data-size="lg"] {
   font: var(--button-font-lg);
   padding: var(--button-padding-y-lg) var(--button-padding-x-lg);
   gap: var(--button-gap-lg);
+  &.icon-only {
+    padding: var(--button-padding-y-lg) var(--button-padding-y-lg);
+  }
 }
 
 /* Shapes */
@@ -180,7 +189,7 @@
   margin-top: 6px;
 
   /* Theme styling matching a clean modern UI dropdown */
-  padding: 12px;
+  padding: var(--space-2);
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 8px;

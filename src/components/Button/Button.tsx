@@ -50,10 +50,11 @@ export const Button = ({
     // Render nothing, or a default accessible element
     return null;
   }
+  const iconOnly = icon && !(label || children);
   return (
     <button
       type="button"
-      className={cx("bmd-button", className)}
+      className={cx("bmd-button", className, iconOnly && "icon-only")}
       disabled={disabled}
       data-variant={variant}
       data-tone={tone}
