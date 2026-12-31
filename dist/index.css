@@ -16,8 +16,8 @@
   --color-gray-500: var(--gray-base);
   --color-gray-600: color-mix(in oklab, var(--gray-base) 90%, black);
   --color-gray-700: color-mix(in oklab, var(--gray-base) 75%, black);
-  --color-gray-800: color-mix(in oklab, var(--gray-base) 60%, black);
-  --color-gray-900: color-mix(in oklab, var(--gray-base) 50%, black);
+  --color-gray-800: color-mix(in oklab, var(--gray-base) 50%, black);
+  --color-gray-900: color-mix(in oklab, var(--gray-base) 40%, black);
   --color-gray-900-trans-10: color-mix( in oklab, var(--color-gray-900) 90%, transparent );
   --color-gray-900-trans-50: color-mix( in oklab, var(--color-gray-900) 50%, transparent );
   --red-base: #e74c3c;
@@ -112,7 +112,7 @@
 :root {
   --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);
   --shadow-md: 0 4px 8px rgba(15, 23, 42, 0.1);
-  --shadow-focus: 0 0 0 2px var(--color-accent);
+  --shadow-focus: 0 0 0 2px var(--color-primary);
 }
 
 /* src/styles/1-core/spaces.css */
@@ -161,16 +161,17 @@
 /* src/styles/2-semantic/colors.semantic.css */
 :root {
   --color-surface: #ffffff;
-  --color-surface-subtle: var(--color-gray-50);
-  --color-surface-strong: var(--color-gray-600);
+  --color-surface-subtle: var(--color-gray-100);
+  --color-surface-strong: var(--color-gray-300);
   --color-surface-overlay-subtle: var(--color-gray-900-trans-50);
   --color-surface-overlay-strong: var(--color-gray-900-trans-10);
-  --color-text-main: var(--color-gray-800);
-  --color-text-muted: var(--color-gray-600);
+  --color-text-main: var(--color-gray-900);
+  --color-text-muted: var(--color-gray-800);
+  --color-text-bright: var(--color-primary-strong);
   --color-text-inverse: #ffffff;
-  --color-border: var(--color-gray-200);
-  --color-border-subtle: var(--color-gray-100);
-  --color-border-strong: var(--color-gray-400);
+  --color-border: var(--color-gray-500);
+  --color-border-subtle: var(--color-gray-200);
+  --color-border-strong: var(--color-gray-700);
   --color-primary: var(--color-blue-500);
   --color-primary-subtle: var(--color-blue-50);
   --color-primary-strong: var(--color-blue-700);
@@ -321,9 +322,9 @@
   --input-font-size-lg: var(--font-size-3);
   --input-border-width: 1px;
   --input-radius: var(--radius-sm);
-  --input-tone: var(--tone-primary);
-  --input-tone-hover: var(--tone-primary-hover);
-  --input-tone-contrast: var(--tone-primary-contrast);
+  --input-tone: var(--color-primary);
+  --input-tone-hover: var(--color-primary-emphasis);
+  --input-tone-contrast: var(--color-primary-contrast);
   --input-background-color: var(--color-surface);
   --input-text: var(--color-text-main);
   --input-placeholder: var(--color-text-muted);
@@ -338,7 +339,7 @@
 
 /* src/styles/3-component/modals.css */
 :root {
-  --modal-tone: var(--tone-primary);
+  --modal-tone: var(--color-primary);
   --modal-surface: var(--color-surface);
   --modal-header-padding-y: var(--space-3);
   --modal-header-padding-x: var(--space-5);
@@ -347,22 +348,23 @@
   --modal-radius: var(--radius-sm);
 }
 .bmd-modal[data-tone=neutral] {
-  --modal-tone: var(--tone-neutral);
+  --modal-tone: var(--color-neutral);
 }
 .bmd-modal[data-tone=danger] {
-  --modal-tone: var(--tone-danger);
+  --modal-tone: var(--color-danger);
 }
 .bmd-modal[data-tone=success] {
-  --modal-tone: var(--tone-success);
+  --modal-tone: var(--color-success);
 }
 
 /* src/styles/3-component/tables.css */
 :root {
   --table-header-font: var(--type-ui-label);
   --table-row-font: var(--type-body-main);
+  --table-border-radius: var(--radius-sm);
   --table-row-even-color: var(--color-surface);
   --table-row-odd-color: var(--color-surface-subtle);
-  --table-controls-color: var(--color-surface);
+  --table-controls-color: var(--color-surface-subtle);
   --table-header-padding-y: var(--space-3);
   --table-header-padding-x: var(--space-4);
   --table-row-padding-y: var(--space-3);
@@ -910,7 +912,7 @@ input[type=range]::-moz-range-thumb {
 .bmd-table {
   text-align: left;
   overflow: hidden;
-  border-radius: var(--radius-lg);
+  border-radius: var(--table-border-radius);
   table {
     width: 100%;
     border-collapse: collapse;
@@ -924,9 +926,9 @@ input[type=range]::-moz-range-thumb {
     background-clip: padding-box;
   }
   th {
-    background-color: var(--color-accent);
+    background-color: var(--color-neutral-strong);
     &:hover {
-      background-color: var(--color-accent-hover);
+      background-color: var(--color-neutral-contrast);
     }
     color: var(--color-text-inverse);
     padding: var(--table-header-padding-y) var(--table-header-padding-x);
@@ -1140,31 +1142,28 @@ input[type=range]::-moz-range-thumb {
   height: 0;
 }
 .bmd-checkbox-item {
+  font: var(--type-ui-sublabel);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-1, 0.25rem);
-  padding: var(--space-2, 0.5rem) var(--space-4, 1rem);
-  border: 1px solid var(--color-border, #d1d5db);
+  padding: var(--space-1, 0.25rem) var(--space-4, 1rem);
   border-radius: var(--radius-full, 9999px);
-  background-color: var(--color-bg-surface, #ffffff);
-  color: var(--color-text-main);
-  font: var(--type-ui-sublabel);
+  background-color: var(--color-neutral-subtle);
+  color: var(--color-neutral-strong);
   cursor: pointer;
   transition: all 0.2s ease-in-out;
   user-select: none;
 }
 .bmd-checkbox-item:hover {
-  background-color: var(--color-surface-subtle);
-  border-color: var(--color-border-bright, #9ca3af);
+  background-color: var(--color-nuetral-subtle-emphasis);
 }
 .bmd-checkbox-item:focus-within {
   box-shadow: 0 0 0 2px var(--color-focus-ring, rgba(59, 130, 246, 0.5));
 }
 .bmd-checkbox-item[data-state=checked] {
-  background-color: var(--color-accent);
-  border-color: var(--color-border-subtle);
-  color: var(--color-text-inverse);
+  background-color: var(--color-neutral);
+  color: var(--color-neutral-contrast);
 }
 .bmd-checkbox-item[data-state=checked]:hover {
   filter: brightness(0.92);
@@ -1174,9 +1173,10 @@ input[type=range]::-moz-range-thumb {
   align-items: center;
   justify-content: center;
   margin-left: var(--space-1);
-  font-size: var(--font-size-2, 0.75rem);
+  font-size: var(--font-size-1, 0.75rem);
   line-height: 1;
-  color: var(--color-text-inverse);
+  color: var(--color-neutral-strong);
+  background-color: var(--bmd-pill-bg);
   transition: all 0.15s ease-in-out;
 }
 .bmd-checkbox-dismiss:hover {
